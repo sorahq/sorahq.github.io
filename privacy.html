@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Sora</title>
+  <meta name="description" content="How Sora for Windows 11 and this website handle your information: local files, synced-lyrics lookups, Dodo Payments licence checks, email updates and payments.">
+  <meta name="theme-color" content="#f4f3ef">
+  <link rel="icon" type="image/svg+xml" href="assets/img/sora-mark.svg">
+  <link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="legal-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="legal-header">
+    <div class="container legal-header-inner">
+      <a class="brand" href="index.html" aria-label="Sora — home">
+        <img src="assets/img/sora-mark.svg" width="32" height="32" alt="">
+        <span class="brand-name">Sora</span>
+      </a>
+      <a class="btn btn-dark btn-sm" href="index.html#notify"><span>Notify me</span></a>
+    </div>
+  </header>
+
+  <main class="legal-main" id="main">
+    <div class="container">
+      <div class="legal-wrap">
+        <a class="legal-back" href="index.html"><span aria-hidden="true">←</span> Back to Sora</a>
+
+        <article class="legal-doc">
+          <p class="eyebrow"><span class="eyebrow-num">Legal</span> Privacy</p>
+          <h1>Privacy Policy</h1>
+          <p class="legal-meta">
+            <span>Last updated: 25 December 2026</span>
+            <span>Covers Sora v0.1.1 for Windows 11 and this website</span>
+          </p>
+          <p class="legal-intro">Sora is a Windows 11 desktop app sold by yk.shoyo. This policy explains what the app and this website do with your information. In short: Sora runs on your PC, keeps your settings and notes on your device, includes no analytics or advertising SDKs, and contacts outside services only for synced lyrics and cover art, licence checks and update checks.</p>
+
+          <section class="legal-section">
+            <h2>1. What stays on your PC</h2>
+            <p>Sora stores its settings and content in your Windows user profile. These files are not uploaded to us:</p>
+            <ul>
+              <li><code>%APPDATA%\Notch\config.json</code> — your settings: appearance, layout and island position, enabled modules, hotkeys, and media, notification, gaming, developer and productivity preferences.</li>
+              <li><code>%APPDATA%\Notch\notes.json</code> — quick notes and checklists you create in Sora. Developer deck preferences live in <code>developer.json</code> and gaming settings in <code>gaming.json</code> in the same folder.</li>
+              <li><code>%APPDATA%\Notch\license.dat</code> — licence details for the website edition, encrypted with Windows DPAPI. See section 3.</li>
+              <li><code>%LOCALAPPDATA%\Notch\lyrics\</code> — a cache of lyrics Sora has already fetched, so replaying a track does not hit the network again.</li>
+              <li><code>%LOCALAPPDATA%\Notch\logs\</code> — diagnostic log files that rotate daily. Sora does not upload them automatically.</li>
+            </ul>
+            <p>You can delete any of these files from your PC at any time. Uninstalling Sora removes the app; you can also remove the <code>Notch</code> folders if you want to clear the remaining data.</p>
+          </section>
+
+          <section class="legal-section">
+            <h2>2. Synced lyrics and album art</h2>
+            <p>When your PC has an active media session, Sora reads the track information Windows exposes through its media session APIs — such as title, artist, album and duration — to show the now-playing view.</p>
+            <p>To find synced lyrics and, when needed, cover art, Sora sends requests over HTTPS containing track details to:</p>
+            <ul>
+              <li><strong>LRCLIB</strong> — <code>lrclib.net</code> (lyrics lookups and searches).</li>
+              <li><strong>LyricsPlus</strong> — <code>lyricsplus.binimum.org</code> (lyrics lookups).</li>
+              <li><strong>Apple iTunes Search API</strong> — <code>itunes.apple.com</code> (fallback album-art search).</li>
+            </ul>
+            <p>These requests include the track's title, artist, album and/or duration. They do not include your name, email address or licence key. As with any HTTPS request, the receiving provider can see your IP address and standard request headers. Those providers handle the data under their own privacy policies. Lyrics that come back are cached locally in the lyrics folder described above.</p>
+          </section>
+
+          <section class="legal-section">
+            <h2>3. Licence activation and validation (website edition)</h2>
+            <p>The website edition of Sora is activated with a licence key using Dodo Payments' licence service. This is what binds a licence to one PC.</p>
+            <ul>
+              <li><strong>Activation.</strong> Sora sends your licence key and a device name to Dodo Payments at <code>live.dodopayments.com/licenses/activate</code>. The device name is made from your Windows computer name as <code>Sora (&lt;COMPUTERNAME&gt;)</code>, or <code>Sora (Windows PC)</code> if no computer name is available. Dodo creates a licence instance for that activation and may return the customer email address associated with the purchase.</li>
+              <li><strong>What is saved.</strong> Sora stores the licence key, Dodo's instance ID, the product ID, the customer email address (if Dodo returns one), and activation and last-validation timestamps in <code>%APPDATA%\Notch\license.dat</code>. The file is encrypted with Windows DPAPI for your Windows user account.</li>
+              <li><strong>Validation.</strong> When Sora starts, it sends the stored licence key and instance ID to <code>live.dodopayments.com/licenses/validate</code> to check that the licence is still valid. If there has been no successful check for 7 days, Sora asks for an internet connection to re-verify before unlocking.</li>
+              <li><strong>Deactivation.</strong> If you deactivate the licence in Sora, the app sends the licence key and instance ID to <code>live.dodopayments.com/licenses/deactivate</code> and deletes <code>license.dat</code>.</li>
+            </ul>
+            <p>Dodo Payments provides the licence service and, for website purchases, acts as Merchant of Record. Dodo handles that data under its own privacy policy.</p>
+            <p>Purchases made through the Microsoft Store, where Sora is listed as SORAA, are handled by Microsoft under Microsoft's privacy statement. Sora does not receive your card details in either case.</p>
+          </section>
+
+          <section class="legal-section">
+            <h2>4. Clipboard, sensors and developer tools</h2>
+            <p><strong>Clipboard history</strong> is kept in memory only while Sora is running. It is not written to disk by Sora and is not sent anywhere. With the password shield enabled, Sora skips captures from known password-manager processes and Windows clipboard privacy formats, masks likely secrets in the list, and removes items flagged as sensitive after about 30 seconds. You can clear the in-memory clipboard history from Sora at any time.</p>
+            <p><strong>System readings, gaming HUD and developer deck.</strong> CPU, GPU, memory, network, disk and battery readings, the ports and Git status of local projects, and your project list are read on your PC to show them to you. Sora does not send them to us. The gaming HUD's ping test sends ICMP echo requests to the ping host configured in Sora.</p>
+          </section>
+
+          <section class="legal-section">
+            <h2>5. Update checks</h2>
+            <p>When an update check is run, Sora's updater contacts GitHub Releases at <code>github.com/shoyo01dev/sora-releases</code> to fetch release metadata and, if an update is available, the update. GitHub receives a standard HTTPS request, which includes your IP address and request headers. GitHub handles that data under its own privacy policy.</p>
+          </section>
+
+          <section class="legal-section">
+            <h2>6. No analytics, ads or tracking</h2>
+            <p>Sora does not include analytics, telemetry, crash-reporting or advertising SDKs. We do not receive information about how you use the app, and we do not sell personal information. Apart from the lyrics, licence and update requests described above, Sora does not send your data anywhere.</p>
+          </section>
+
+          <section class="legal-section">
+            <h2>7. This website and email updates</h2>
+            <p>This is a static website hosted on GitHub Pages. Like most hosting providers, GitHub processes standard technical request logs — such as IP address, browser type, requested page and time — to deliver and secure the site. Sora's website does not set its own cookies or use analytics or advertising tools.</p>
+            <p>If you email us to ask to be notified when checkout opens, we receive your email address and anything you include in that message. We use your email only to tell you when Sora checkout opens. We do not add you to a newsletter, and we do not sell or share your address for marketing. We keep it until checkout opens and we have sent that notification, or until you ask us to delete it.</p>
+          </section>
+
+          <section class="legal-section">
+            <h2>8. Payments</h2>
+            <p>Checkout is not open yet, and this website does not take payments today. When checkout opens, purchases on this website will be processed by <strong>Dodo Payments</strong> as Merchant of Record. Payment details are entered on Dodo's checkout and handled by Dodo; we do not receive or store your full card details. We receive the order and licence information needed to deliver your licence key and provide support.</p>
+          </section>
+
+          <section class="legal-section">
+            <h2>9. Your choices and contact</h2>
+            <p>You can ask us to access, correct or delete information you have sent us — such as support emails or a notification request — by writing to <a href="mailto:sora.dock07@gmail.com">sora.dock07@gmail.com</a>. You can clear the app's local data yourself by deleting the files listed in section 1. If you want to release your PC's activation slot, deactivate the licence in Sora before removing the app.</p>
+            <p>We may update this policy when the app or website changes. The revised version will be posted on this page with a new “Last updated” date.</p>
+            <p>Questions about this policy? Email <a href="mailto:sora.dock07@gmail.com">sora.dock07@gmail.com</a> or visit the <a href="contact.html">Contact page</a>.</p>
+          </section>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer legal-footer">
+    <div class="container">
+      <div class="legal-footer-top">
+        <div class="footer-brand">
+          <a class="brand brand--light" href="index.html" aria-label="Sora — home">
+            <img src="assets/img/sora-mark.svg" width="36" height="36" alt="">
+            <span class="brand-name">Sora</span>
+          </a>
+          <p>An island for Windows 11. Built with Rust, Tauri 2 and Svelte 5 — and a stubborn dislike of bloat.</p>
+        </div>
+        <nav class="legal-footer-links" aria-label="Site and legal">
+          <a href="index.html">Home</a>
+          <a href="index.html#faq">FAQ</a>
+          <a href="privacy.html" aria-current="page">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="refund.html">Refund</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Sora. Sold by yk.shoyo. All rights reserved.</p>
+        <p class="footer-legal">Windows is a trademark of Microsoft Corporation. Sora is an independent product and is not affiliated with Microsoft.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
