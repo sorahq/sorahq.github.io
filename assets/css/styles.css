@@ -337,9 +337,9 @@ button {
   color: #c4ccd9;
 }
 
-/* Notify form card */
-.notify-card {
-  width: min(620px, 100%);
+/* Buy / activation card */
+.buy-card {
+  width: min(660px, 100%);
   margin: clamp(30px, 4vw, 42px) auto 0;
   padding: clamp(20px, 3.2vw, 28px);
   border-radius: 26px;
@@ -351,7 +351,15 @@ button {
   text-align: left;
   scroll-margin-top: 104px;
 }
-.notify-head h3 {
+.buy-kicker {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffbd74;
+}
+.buy-head h3 {
   font-family: var(--font-display);
   font-size: clamp(1.25rem, 2vw, 1.5rem);
   font-weight: 600;
@@ -359,7 +367,7 @@ button {
   letter-spacing: -0.03em;
   color: #fff;
 }
-.notify-head p {
+.buy-head > p:not(.buy-kicker) {
   margin-top: 7px;
   font-size: 14px;
   line-height: 1.58;
@@ -367,65 +375,77 @@ button {
   color: #b6bfce;
   text-wrap: pretty;
 }
-.notify-form {
-  margin-top: 18px;
+.buy-steps {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
 }
-.notify-row {
+.buy-step {
   display: flex;
-  align-items: stretch;
-  gap: 10px;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 13px 15px;
+  border-radius: 16px;
+  background: rgba(5, 7, 10, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
-.notify-input {
-  flex: 1 1 auto;
-  min-width: 0;
-  height: 52px;
-  padding: 0 19px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(5, 7, 10, 0.58);
-  color: #fff;
-  font: inherit;
-  font-size: 15px;
-  font-weight: 550;
-  transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
-}
-.notify-input::placeholder {
-  color: #7f8899;
-  opacity: 1;
-}
-.notify-input:hover {
-  border-color: rgba(255, 255, 255, 0.34);
-}
-.notify-input:focus-visible {
-  outline: none;
-  border-color: #ffb15c;
-  background: rgba(5, 7, 10, 0.78);
-  box-shadow: 0 0 0 3px rgba(255, 177, 92, 0.3);
-}
-.notify-input[aria-invalid="true"] {
-  border-color: #ff9b8a;
-  box-shadow: 0 0 0 3px rgba(255, 141, 122, 0.22);
-}
-.notify-submit {
+.buy-num {
   flex: none;
-  height: 52px;
-  padding: 0 25px;
-  border: 0;
-  font-size: 15px;
-}
-.notify-submit:disabled {
-  cursor: progress;
-  opacity: 0.72;
-  transform: none;
-}
-.notify-privacy {
-  margin-top: 12px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-top: 1px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffb660, #ff8c3d);
+  color: #1d1004;
   font-size: 12.5px;
+  font-weight: 750;
+  line-height: 1;
+}
+.buy-step strong {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #fff;
+}
+.buy-step p {
+  margin: 3px 0 0;
+  font-size: 13px;
   line-height: 1.55;
   font-weight: 500;
-  color: #99a3b5;
+  color: #aeb8c8;
+  text-wrap: pretty;
 }
-.notify-privacy a {
+.buy-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+.buy-actions .btn {
+  height: 52px;
+  padding: 0 24px;
+  font-size: 14.5px;
+}
+.buy-primary {
+  flex: 1 1 220px;
+}
+.buy-secondary {
+  flex: 1 1 200px;
+}
+.buy-note {
+  margin-top: 14px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  font-weight: 500;
+  color: #99a3b5;
+  text-wrap: pretty;
+}
+.buy-note a {
   color: #e4e9f1;
   font-weight: 650;
   text-decoration: underline;
@@ -433,37 +453,9 @@ button {
   text-underline-offset: 2px;
   transition: color 0.2s ease, text-decoration-color 0.2s ease;
 }
-.notify-privacy a:hover {
+.buy-note a:hover {
   color: #fff;
   text-decoration-color: #fff;
-}
-.notify-status {
-  margin-top: 10px;
-  font-size: 13.5px;
-  font-weight: 650;
-  line-height: 1.55;
-  color: #ffd2a1;
-}
-.notify-status:empty {
-  display: none;
-}
-.notify-status.is-success {
-  color: #86e7bb;
-}
-.notify-status.is-error {
-  color: #ffb4a4;
-}
-.notify-status a {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-.notify-honeypot {
-  position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
 }
 .store-note {
   display: inline-flex;
@@ -2980,7 +2972,7 @@ button {
 .footer-col a:hover {
   color: #fff;
 }
-.footer-col .footer-pending {
+.footer-col .footer-offer {
   color: #e2ad74;
   font-weight: 600;
 }
@@ -3989,23 +3981,21 @@ a.legal-contact-email:hover {
   .store-note .icon {
     margin-top: 2px;
   }
-  .notify-card {
+  .buy-card {
     margin-top: 28px;
     padding: 20px 16px;
     border-radius: 24px;
   }
-  .notify-row {
+  .buy-step {
+    padding: 12px;
+    gap: 11px;
+  }
+  .buy-actions {
     flex-direction: column;
-    gap: 9px;
   }
-  .notify-submit {
+  .buy-actions .btn {
     width: 100%;
-  }
-  .notify-input {
     flex: none;
-    width: 100%;
-    height: 52px;
-    text-align: center;
   }
   .legal-header {
     padding-top: 16px;
