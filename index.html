@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sora — an island for Windows 11</title>
   <meta name="description" content="Sora puts a native Rust island at the top of Windows 11: music with synced lyrics, liquid-glass controls, real hardware stats, a gaming HUD, a developer deck and clipboard history. ₹249 (about $2.66 USD) one-time for 1 PC — buy now.">
-  <meta name="theme-color" content="#f4f3ef">
+  <meta name="theme-color" content="#07090e">
   <link rel="icon" type="image/svg+xml" href="assets/img/sora-mark.svg">
   <link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/img/media-expanded.webp" as="image" type="image/webp">
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="preload" href="assets/img/wallpaper_studio.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="assets/css/landing.css">
   <script>document.documentElement.classList.add('js');</script>
 
   <meta property="og:type" content="website">
@@ -62,6 +62,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <noscript><style>.js [data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
 
   <!-- Icon sprite -->
   <svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
@@ -74,7 +75,10 @@
       <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m5 7 5 5-5 5M12.5 17H19"/></symbol>
       <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3c.65 4.6 2.4 6.35 7 7-4.6.65-6.35 2.4-7 7-.65-4.6-2.4-6.35-7-7 4.6-.65 6.35-2.4 7-7ZM18.8 15.5c.25 1.75.95 2.45 2.7 2.7-1.75.25-2.45.95-2.7 2.7-.25-1.75-.95-2.45-2.7-2.7 1.75-.25 2.45-.95 2.7-2.7Z"/></symbol>
       <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19.5 12 8 5.2Z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="13.5" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/></symbol>
       <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4.5 12h15m-6-6 6 6-6 6"/></symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5"/></symbol>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></symbol>
       <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
       <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5v-2A2.5 2.5 0 0 0 13 4H6.5A2.5 2.5 0 0 0 4 6.5V13a2.5 2.5 0 0 0 2.5 2.5h2"/></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
@@ -89,12 +93,21 @@
       <symbol id="i-cat" viewBox="0 0 24 24"><path d="M5.5 9.5 4.5 5l4 2.2h7L19.5 5l-1 4.5v6.2a3.3 3.3 0 0 1-3.3 3.3H8.8a3.3 3.3 0 0 1-3.3-3.3V9.5Z"/><path d="M9.3 12.2h.01M14.7 12.2h.01M10 15.5h4"/></symbol>
       <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="3"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14.5v2.5"/></symbol>
       <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z"/><path d="M16 9a4.5 4.5 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></symbol>
-      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.3 4.3l1.6 1.6M18.1 18.1l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.3 19.7l1.6-1.6M18.1 5.9l1.6-1.6"/></symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.3 4.3l1.6 1.6M18.1 18.1l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.3 19.7l1.6-1.6M18.1 5.9l1.5-1.5"/></symbol>
       <symbol id="i-git" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="8" r="2.2"/><path d="M6 7.2v9.6M18 10.2c0 4.3-4 4.3-8 4.3h-2"/></symbol>
       <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3.5 9.5a12 12 0 0 1 17 0M6.5 12.8a7.5 7.5 0 0 1 11 0M9.7 16a3.2 3.2 0 0 1 4.6 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></symbol>
-      <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></symbol>
+      <symbol id="i-bluetooth" viewBox="0 0 24 24"><path d="m7 7.5 10 9-5 4V3.5l5 4-10 9"/></symbol>
+      <symbol id="i-prev" viewBox="0 0 24 24"><path d="M7 6v12M18.5 6 9.5 12l9 6V6Z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="M17 6v12M5.5 6l9 6-9 6V6Z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 8.5A8 8 0 1 0 20 15M19.5 4v4.5H15"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v11.5m0 0-4.5-4.5m4.5 4.5 4.5-4.5M4.5 20h15"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 20V8.5m0 0L7.5 13M12 8.5l4.5 4.5M4.5 4h15"/></symbol>
+      <symbol id="i-pixel-cat" viewBox="0 0 28 20"><g fill="currentColor"><rect x="2" y="13" width="5" height="2"/><rect x="1" y="10" width="2" height="4"/><rect x="3" y="9" width="2" height="2"/><rect x="5" y="9" width="16" height="7"/><rect x="3" y="12" width="20" height="5"/><rect x="5" y="17" width="16" height="2"/><rect x="17" y="2" width="3" height="4"/><rect x="22" y="2" width="3" height="4"/><rect x="18" y="4" width="6" height="2"/><rect x="16" y="5" width="11" height="7"/><rect x="5" y="18" width="4" height="2"/><rect x="16" y="18" width="4" height="2"/></g><g fill="#0b0e15"><rect x="18" y="7" width="2" height="2"/><rect x="23" y="7" width="2" height="2"/><rect x="21" y="10" width="1" height="1"/></g></symbol>
     </defs>
   </svg>
+
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
   <!-- Header -->
   <header class="site-header" id="site-header">
@@ -103,6 +116,7 @@
         <a class="brand" href="#top" aria-label="Sora — back to top">
           <img src="assets/img/sora-mark.svg" width="32" height="32" alt="">
           <span class="brand-name">Sora</span>
+          <span class="brand-ver">v0.1.3</span>
         </a>
         <div class="nav-links" aria-label="Page sections">
           <a href="#music">Music</a>
@@ -113,244 +127,529 @@
           <a href="#faq">FAQ</a>
         </div>
         <div class="nav-actions">
-          <a class="btn btn-dark btn-sm nav-cta" href="https://checkout.dodopayments.com/buy/pdt_0NvBbtRQytPaeVYmXDWTK?quantity=1" target="_blank" rel="noopener">
-            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          <a class="btn btn--primary btn--nav" href="https://checkout.dodopayments.com/buy/pdt_0NvBbtRQytPaeVYmXDWTK?quantity=1" target="_blank" rel="noopener">
             <span>Buy Sora</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
           </a>
           <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
-            <span class="nav-toggle-bar"></span>
-            <span class="nav-toggle-bar"></span>
+            <span></span><span></span>
           </button>
         </div>
       </nav>
       <div class="mobile-menu" id="mobile-menu" hidden>
-        <a href="#music">Music</a>
-        <a href="#control">Control</a>
-        <a href="#personality">Personality &amp; tools</a>
-        <a href="#gaming">Gaming</a>
-        <a href="#developers">Developers</a>
-        <a href="#under-the-hood">Under the hood</a>
-        <a href="#reels">Reels</a>
-        <a href="#faq">FAQ</a>
-        <a class="btn btn-accent mobile-menu-cta" href="https://checkout.dodopayments.com/buy/pdt_0NvBbtRQytPaeVYmXDWTK?quantity=1" target="_blank" rel="noopener">
-          <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-          Buy Sora — ₹249 / $2.66
-        </a>
-        <p class="mobile-menu-meta">₹249 or about $2.66 USD · One-time · 1 PC licence · Instant key by email</p>
+        <nav class="mobile-links" aria-label="Mobile">
+          <a href="#music"><span>Music &amp; lyrics</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          <a href="#control"><span>Controls &amp; system</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          <a href="#personality"><span>Pixel cat &amp; tools</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          <a href="#gaming"><span>Gaming HUD</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          <a href="#developers"><span>Developer deck</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          <a href="#under-the-hood"><span>Under the hood</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          <a href="#reels"><span>Reels</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          <a href="#faq"><span>FAQ</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+        </nav>
+        <div class="mobile-menu-foot">
+          <a class="btn btn--primary btn--lg btn--block" href="https://checkout.dodopayments.com/buy/pdt_0NvBbtRQytPaeVYmXDWTK?quantity=1" target="_blank" rel="noopener">
+            <span>Buy Sora — ₹249 / $2.66</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </a>
+          <p>₹249 or about $2.66 USD · One-time payment · 1 PC licence · Instant key by email</p>
+        </div>
       </div>
     </div>
   </header>
 
   <main id="main">
+
     <!-- Hero -->
     <section class="hero" id="top">
-      <div class="hero-aura" aria-hidden="true">
-        <span class="aura aura-amber"></span>
-        <span class="aura aura-blue"></span>
-        <span class="aura aura-rose"></span>
+      <div class="hero-ambient" aria-hidden="true">
+        <span class="orb orb--amber"></span>
+        <span class="orb orb--blue"></span>
+        <span class="orb orb--rose"></span>
+        <span class="hero-beam"></span>
       </div>
+      <div class="hero-gridlines" aria-hidden="true"></div>
 
-      <div class="container hero-inner">
+      <div class="container hero-layout">
         <div class="hero-copy">
-          <span class="release-pill">
-            <span class="release-dot" aria-hidden="true"></span>
+          <p class="hero-badge hero-enter" style="--d:60ms">
+            <span class="status-dot" aria-hidden="true"></span>
             <span>Sora v0.1.3</span>
-            <span class="release-tag">Windows 11</span>
-          </span>
-          <h1>Your Windows<br>deserves an <span class="grad-text">island.</span></h1>
-          <p class="hero-lede">Meet Sora — a native Rust island for Windows&nbsp;11. Music with synced lyrics, liquid-glass controls, real hardware stats, a gaming HUD and a developer deck. All one glance away. Never in your way.</p>
-          <p class="hero-price" aria-label="Price: ₹249 or about $2.66 USD, one-time payment for one PC licence">
-            <strong class="hero-price-amount">₹249 / $2.66</strong>
-            <span class="hero-price-detail">one-time payment<i aria-hidden="true"></i>1 PC licence<i aria-hidden="true"></i>USD approx.</span>
+            <span class="badge-sep" aria-hidden="true"></span>
+            <span>Windows 11 · x64</span>
           </p>
-          <div class="hero-ctas">
-            <a class="btn btn-dark btn-lg" href="https://checkout.dodopayments.com/buy/pdt_0NvBbtRQytPaeVYmXDWTK?quantity=1" target="_blank" rel="noopener">
+
+          <h1 class="hero-title">
+            <span class="title-mask"><span class="title-line" style="--d:140ms">Your Windows</span></span>
+            <span class="title-mask"><span class="title-line" style="--d:230ms">deserves an</span></span>
+            <span class="title-mask"><span class="title-line title-line--grad" style="--d:320ms">island.</span></span>
+          </h1>
+
+          <p class="hero-lede hero-enter" style="--d:420ms">A native Rust island for Windows 11 — music and synced lyrics, liquid-glass controls, real hardware stats, a gaming HUD and a developer deck. One glance away. Never in your way.</p>
+
+          <div class="hero-actions hero-enter" style="--d:500ms">
+            <a class="btn btn--primary btn--lg" data-magnetic href="https://checkout.dodopayments.com/buy/pdt_0NvBbtRQytPaeVYmXDWTK?quantity=1" target="_blank" rel="noopener">
               <span>Buy Sora — ₹249 / $2.66</span>
-              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              <span class="btn-icon" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
             </a>
-            <a class="btn btn-ghost btn-lg" href="#reels">
-              <span class="play-badge" aria-hidden="true"><svg class="icon"><use href="#i-play"/></svg></span>
+            <a class="btn btn--glass btn--lg" href="#reels">
+              <span class="play-dot" aria-hidden="true"><svg class="icon"><use href="#i-play"/></svg></span>
               <span>Watch the reels</span>
             </a>
           </div>
-          <p class="cta-note">Checkout live · ₹249 or $2.66 USD (approx.) including tax</p>
-          <p class="hero-meta">
-            <span>v0.1.3</span><i aria-hidden="true"></i>
-            <span>Windows 11 · x64</span><i aria-hidden="true"></i>
-            <span>5.2 MB installer</span>
+
+          <p class="hero-price-line hero-enter" style="--d:570ms" aria-label="Price: ₹249 or about $2.66 USD, one-time payment for one PC licence">
+            <strong>₹249 / $2.66</strong>
+            <span>one-time payment</span><i aria-hidden="true"></i>
+            <span>1 PC licence</span><i aria-hidden="true"></i>
+            <span>USD approx.</span>
           </p>
+          <p class="hero-fine hero-enter" style="--d:620ms">Checkout live · ₹249 or $2.66 USD (approx.) including tax</p>
+
+          <ul class="hero-facts hero-enter" style="--d:670ms" aria-label="Product facts">
+            <li><span class="fact-dot fact-dot--mint" aria-hidden="true"></span>v0.1.3</li>
+            <li>Windows 11 · x64</li>
+            <li>5.2 MB installer</li>
+          </ul>
         </div>
 
-        <div class="hero-showcase reveal">
-          <div class="stage-bezel">
-            <div class="stage" id="hero-stage" role="tabpanel" aria-labelledby="demo-tab-music" tabindex="0">
-              <img class="stage-shot is-active" data-demo="music" src="assets/img/media-expanded.webp" width="1600" height="1000" alt="Sora expanded on a Windows 11 desktop as a music player, showing Golden Hour Drift by Kora, playback controls and synced lyrics." fetchpriority="high" decoding="async">
-              <img class="stage-shot" data-demo="controls" src="assets/img/controls-expanded.webp" width="1600" height="1000" alt="Sora Quick Controls with liquid-glass volume and brightness faders and toggles for sound, microphone, Wi-Fi and Bluetooth." loading="lazy" decoding="async">
-              <img class="stage-shot" data-demo="system" src="assets/img/system-expanded.webp" width="1600" height="1000" alt="Sora System view with live CPU, GPU and memory dials, per-core load bars and network rates." loading="lazy" decoding="async">
-              <img class="stage-shot" data-demo="gaming" src="assets/img/gaming-expanded.webp" width="1600" height="1000" alt="Sora Gaming HUD over a dark fantasy game backdrop, showing 238 FPS, frametime bars, GPU and CPU stats and ping." loading="lazy" decoding="async">
-              <img class="stage-shot" data-demo="dev" src="assets/img/dev-ports.webp" width="1600" height="1000" alt="Sora Developer deck showing listening ports 3000, 5173 and 8080 with Open and Kill buttons." loading="lazy" decoding="async">
-              <img class="stage-shot" data-demo="cozy" src="assets/img/island-awake.webp" width="1600" height="1000" alt="Sora Floating Island in its compact state with the pixel cat mascot, over a calm sunset lake wallpaper." loading="lazy" decoding="async">
+        <div class="hero-stage-wrap hero-enter" style="--d:300ms">
+          <div class="stage-3d" id="stage-3d">
+            <div class="stage-scaler" id="stage-scaler">
+              <div class="stage-glow" aria-hidden="true"></div>
+              <div class="stage-frame">
+                <div class="desktop" id="demo-desktop" data-mode="music" role="img" aria-label="Animated interface preview: Sora in Music mode with a music panel, synced lyrics and transport controls over a Windows 11 desktop.">
+                  <img class="desktop-wallpaper" src="assets/img/wallpaper_studio.webp" alt="" width="1920" height="1200" fetchpriority="high" decoding="async">
+                  <div class="desktop-glow" aria-hidden="true"></div>
+
+                  <div class="island" id="hero-island">
+                    <!-- Music -->
+                    <div class="mode-panel mp" data-panel="music">
+                      <div class="mp-main">
+                        <div class="mp-cover" aria-hidden="true"></div>
+                        <div class="mp-info">
+                          <div class="mp-head"><strong>Golden Hour Drift</strong><span class="mp-source"><i></i>Spotify</span></div>
+                          <div class="mp-artist">Kora</div>
+                          <div class="mp-progress"><span></span></div>
+                          <div class="mp-times"><span>0:45</span><span>-2:48</span></div>
+                          <div class="mp-controls">
+                            <span class="mp-ctl mp-ctl--text" aria-hidden="true"><svg class="icon"><use href="#i-prev"/></svg></span>
+                            <span class="mp-ctl mp-ctl--play"><svg class="icon"><use href="#i-pause"/></svg></span>
+                            <span class="mp-ctl mp-ctl--text"><svg class="icon"><use href="#i-next"/></svg></span>
+                            <span class="mp-ctl mp-ctl--round"><svg class="icon"><use href="#i-volume"/></svg></span>
+                            <span class="mp-ctl mp-ctl--round"><svg class="icon"><use href="#i-layers"/></svg></span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="mp-lyrics" data-hero-lyrics>
+                        <p>City lights humming outside the door</p>
+                        <p class="is-active">Hold on to silence, drift in the glow</p>
+                        <p>Midnight is calling, taking it slow</p>
+                      </div>
+                    </div>
+
+                    <!-- Controls -->
+                    <div class="mode-panel mpc" data-panel="controls">
+                      <div class="mpc-fader">
+                        <span class="mpc-num">72</span>
+                        <div class="mpc-rail"><span style="height:72%"></span></div>
+                        <svg class="icon" aria-hidden="true"><use href="#i-volume"/></svg>
+                      </div>
+                      <div class="mpc-fader">
+                        <span class="mpc-num">84</span>
+                        <div class="mpc-rail"><span style="height:84%"></span></div>
+                        <svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg>
+                      </div>
+                      <div class="mpc-tiles">
+                        <div class="mpc-tile"><span class="mpc-ico"><svg class="icon"><use href="#i-volume"/></svg></span><div><strong>Sound</strong><span>72%</span></div></div>
+                        <div class="mpc-tile"><span class="mpc-ico"><svg class="icon"><use href="#i-mic"/></svg></span><div><strong>Microphone</strong><span>Active</span></div></div>
+                        <div class="mpc-tile"><span class="mpc-ico"><svg class="icon"><use href="#i-wifi"/></svg></span><div><strong>Wi-Fi</strong><span>On</span></div></div>
+                        <div class="mpc-tile"><span class="mpc-ico"><svg class="icon"><use href="#i-bluetooth"/></svg></span><div><strong>Bluetooth</strong><span>On</span></div></div>
+                      </div>
+                    </div>
+
+                    <!-- System -->
+                    <div class="mode-panel mps" data-panel="system">
+                      <div class="mps-gauges">
+                        <div class="mps-gauge mps-gauge--mint">
+                          <div class="mps-dial">
+                            <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="mps-ticks" cx="50" cy="50" r="44"/><circle class="mps-arc" cx="50" cy="50" r="39"/></svg>
+                            <div class="mps-val"><strong>28<small>%</small></strong><span>4.85 GHz</span></div>
+                          </div>
+                          <b>CPU</b><em>54°C · 48W</em>
+                        </div>
+                        <div class="mps-gauge mps-gauge--amber">
+                          <div class="mps-dial">
+                            <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="mps-ticks" cx="50" cy="50" r="44"/><circle class="mps-arc" cx="50" cy="50" r="39"/></svg>
+                            <div class="mps-val"><strong>74<small>%</small></strong><span>61°C · 242W</span></div>
+                          </div>
+                          <b>RTX 5070 Ti</b><em>9.2/16G VRAM</em>
+                        </div>
+                        <div class="mps-gauge mps-gauge--mint">
+                          <div class="mps-dial">
+                            <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="mps-ticks" cx="50" cy="50" r="44"/><circle class="mps-arc" cx="50" cy="50" r="39"/></svg>
+                            <div class="mps-val"><strong>29<small>%</small></strong><span>18/64G</span></div>
+                          </div>
+                          <b>Memory</b><em>18/64G</em>
+                        </div>
+                      </div>
+                      <div class="mps-net"><span>NET</span><i aria-hidden="true"></i><span>↓ 84 MB/s</span><span>↑ 14 MB/s</span><em>Detail view</em></div>
+                    </div>
+
+                    <!-- Gaming -->
+                    <div class="mode-panel mpg" data-panel="gaming">
+                      <div class="mpg-left">
+                        <div class="mpg-badges"><span>HUD</span><span>Hub 1</span><em><i></i>Cyberpunk2077.exe</em></div>
+                        <div class="mpg-fps"><strong>238</strong><div><b>FPS</b><span>4.2 ms</span></div></div>
+                        <div class="mpg-frame"><span>FRAMETIME</span><em>min 4.2 · avg 4.2 ms</em></div>
+                        <div class="mpg-graph" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                      </div>
+                      <div class="mpg-right">
+                        <div class="mpg-overlay"><i></i>Overlay On</div>
+                        <div class="mpg-stat"><div><span>GPU</span><b>61°C · 74%</b></div><i><span style="width:74%"></span></i></div>
+                        <div class="mpg-stat"><div><span>CPU</span><b>34%</b></div><i><span style="width:34%"></span></i></div>
+                        <div class="mpg-stat"><div><span>VRAM</span><b>9.2/16 GB</b></div><i><span style="width:58%"></span></i></div>
+                        <div class="mpg-stat"><div><span>RAM</span><b>20.4/64 GB</b></div><i><span style="width:32%"></span></i></div>
+                        <div class="mpg-ping"><span>PING</span><em aria-hidden="true"><i></i><i></i><i></i><i></i></em><b>13 ms</b></div>
+                      </div>
+                    </div>
+
+                    <!-- Developer deck -->
+                    <div class="mode-panel mpd" data-panel="dev">
+                      <div class="mpd-head">
+                        <span class="is-active">Ports <b>3</b></span><span>Build</span><span>Launch</span>
+                        <em><i></i>sora-windows <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></em>
+                      </div>
+                      <div class="mpd-sub"><span class="is-active">Dev</span><span>All</span><em><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>Refresh</em></div>
+                      <div class="mpd-row"><i></i><b>:3000</b><span>node.exe</span><em>127.0.0.1</em><span class="mpd-btn">Open ↗</span><span class="mpd-btn mpd-btn--kill">Kill</span></div>
+                      <div class="mpd-row"><i></i><b>:5173</b><span>vite</span><em>127.0.0.1</em><span class="mpd-btn">Open ↗</span><span class="mpd-btn mpd-btn--kill">Kill</span></div>
+                      <div class="mpd-row mpd-row--warn"><i></i><b>:8080</b><span>cargo-run.exe</span><em>0.0.0.0:0 · Exposed</em><span class="mpd-btn">Open ↗</span><span class="mpd-btn mpd-btn--kill">Kill</span></div>
+                    </div>
+
+                    <!-- Compact island -->
+                    <div class="mode-panel mpi" data-panel="island">
+                      <span class="mpi-dot"></span>
+                      <span class="mpi-clock js-clock">10:42</span>
+                      <svg class="mpi-cat" aria-hidden="true"><use href="#i-pixel-cat"/></svg>
+                      <span class="mpi-sep"></span>
+                      <span class="mpi-date js-short-date">Thu 24 Dec</span>
+                    </div>
+                  </div>
+
+                  <div class="mini-dock" aria-hidden="true">
+                    <span class="dock-grip"></span>
+                    <span class="dock-item" data-dock="music"><svg class="icon"><use href="#i-music"/></svg></span>
+                    <span class="dock-item" data-dock="system"><svg class="icon"><use href="#i-pulse"/></svg></span>
+                    <span class="dock-item" data-dock="controls"><svg class="icon"><use href="#i-sliders"/></svg></span>
+                    <span class="dock-item"><svg class="icon"><use href="#i-clipboard"/></svg></span>
+                    <span class="dock-item" data-dock="dev"><svg class="icon"><use href="#i-terminal"/></svg></span>
+                    <span class="dock-item" data-dock="gaming"><svg class="icon"><use href="#i-gamepad"/></svg></span>
+                    <span class="dock-item" data-dock="island"><svg class="icon"><use href="#i-sparkle"/></svg></span>
+                    <span class="dock-item dock-item--muted"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
+                  </div>
+
+                  <div class="stage-taskbar" aria-hidden="true">
+                    <div class="tb-weather"><span class="tb-sun"></span>21°C&nbsp; Clear</div>
+                    <div class="tb-apps">
+                      <span class="tb-app tb-app--win"><svg class="icon"><use href="#i-windows"/></svg></span>
+                      <span class="tb-app tb-app--folder"><i></i></span>
+                      <span class="tb-app tb-app--term"><svg class="icon"><use href="#i-terminal"/></svg></span>
+                      <span class="tb-app tb-app--spot"><i></i></span>
+                      <span class="tb-app tb-app--sora is-open"><img src="assets/img/sora-mark.svg" width="16" height="16" alt=""></span>
+                    </div>
+                    <div class="tb-tray">
+                      <svg class="icon"><use href="#i-wifi"/></svg>
+                      <svg class="icon"><use href="#i-volume"/></svg>
+                      <span class="tb-time"><strong class="js-clock">10:42</strong><em class="js-numeric-date">12/23/2026</em></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="demo-dock" role="tablist" aria-label="Explore Sora views">
-            <button class="demo-tab is-active" type="button" role="tab" id="demo-tab-music" aria-selected="true" aria-controls="hero-stage" tabindex="0" data-demo-tab="music">
-              <svg class="icon" aria-hidden="true"><use href="#i-music"/></svg><span>Music</span>
-            </button>
-            <button class="demo-tab" type="button" role="tab" id="demo-tab-controls" aria-selected="false" aria-controls="hero-stage" tabindex="-1" data-demo-tab="controls">
-              <svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg><span>Controls</span>
-            </button>
-            <button class="demo-tab" type="button" role="tab" id="demo-tab-system" aria-selected="false" aria-controls="hero-stage" tabindex="-1" data-demo-tab="system">
-              <svg class="icon" aria-hidden="true"><use href="#i-pulse"/></svg><span>System</span>
-            </button>
-            <button class="demo-tab" type="button" role="tab" id="demo-tab-gaming" aria-selected="false" aria-controls="hero-stage" tabindex="-1" data-demo-tab="gaming">
-              <svg class="icon" aria-hidden="true"><use href="#i-gamepad"/></svg><span>Gaming</span>
-            </button>
-            <button class="demo-tab" type="button" role="tab" id="demo-tab-dev" aria-selected="false" aria-controls="hero-stage" tabindex="-1" data-demo-tab="dev">
-              <svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg><span>Dev</span>
-            </button>
-            <button class="demo-tab" type="button" role="tab" id="demo-tab-cozy" aria-selected="false" aria-controls="hero-stage" tabindex="-1" data-demo-tab="cozy">
-              <svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg><span>Island</span>
-            </button>
+          <div class="demo-tabs" role="tablist" aria-label="Preview Sora modes">
+            <button class="demo-tab is-active" type="button" role="tab" id="demo-tab-music" aria-selected="true" aria-controls="demo-desktop" data-demo-tab="music"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg><span>Music</span></button>
+            <button class="demo-tab" type="button" role="tab" id="demo-tab-controls" aria-selected="false" aria-controls="demo-desktop" tabindex="-1" data-demo-tab="controls"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg><span>Controls</span></button>
+            <button class="demo-tab" type="button" role="tab" id="demo-tab-system" aria-selected="false" aria-controls="demo-desktop" tabindex="-1" data-demo-tab="system"><svg class="icon" aria-hidden="true"><use href="#i-pulse"/></svg><span>System</span></button>
+            <button class="demo-tab" type="button" role="tab" id="demo-tab-gaming" aria-selected="false" aria-controls="demo-desktop" tabindex="-1" data-demo-tab="gaming"><svg class="icon" aria-hidden="true"><use href="#i-gamepad"/></svg><span>Gaming</span></button>
+            <button class="demo-tab" type="button" role="tab" id="demo-tab-dev" aria-selected="false" aria-controls="demo-desktop" tabindex="-1" data-demo-tab="dev"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg><span>Dev</span></button>
+            <button class="demo-tab" type="button" role="tab" id="demo-tab-island" aria-selected="false" aria-controls="demo-desktop" tabindex="-1" data-demo-tab="island"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg><span>Island</span></button>
+            <button class="demo-pause" type="button" id="demo-pause" aria-label="Pause automatic preview" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button>
           </div>
-
-          <div class="stage-foot">
-            <p class="stage-caption" id="stage-caption" aria-live="polite">Now Playing — album-art bloom, synced lyrics and full transport controls.</p>
-            <p class="stage-hint">Real interface · click a tab to explore</p>
+          <div class="demo-readout">
+            <p><strong id="demo-mode-label">Now playing</strong><span id="demo-caption">Synced lyrics, album-art palette and full transport controls.</span></p>
+            <span class="demo-hint">Live preview · not a screen recording</span>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="stats-wrap reveal">
-          <div class="stats-grid">
-            <div class="stat">
-              <div class="stat-value">0.00<span>%</span></div>
+    <!-- Proof band -->
+    <section class="proof-band" aria-label="Sora performance at a glance">
+      <div class="container">
+        <div class="proof-card" data-reveal>
+          <div class="proof-grid">
+            <div class="proof-item">
+              <div class="proof-value"><span data-count="0.00" data-decimals="2">0.00</span><small>%</small></div>
               <h3>Idle CPU</h3>
               <p>Collapsed and settled. Event-driven Windows APIs, not polling loops.</p>
             </div>
-            <div class="stat">
-              <div class="stat-value">65.6<span>MB</span></div>
+            <div class="proof-item">
+              <div class="proof-value"><span data-count="65.6" data-decimals="1">65.6</span><small>MB</small></div>
               <h3>Private working set</h3>
               <p>All seven processes in Sora's low-memory profile.</p>
             </div>
-            <div class="stat">
-              <div class="stat-value">180<span>Hz</span></div>
+            <div class="proof-item">
+              <div class="proof-value"><span data-count="180" data-decimals="0">180</span><small>Hz</small></div>
               <h3>High-refresh ready</h3>
               <p>Transform-only spring curves built to match your display.</p>
             </div>
-            <div class="stat">
-              <div class="stat-value">5.2<span>MB</span></div>
+            <div class="proof-item">
+              <div class="proof-value"><span data-count="5.2" data-decimals="1">5.2</span><small>MB</small></div>
               <h3>Installer size</h3>
               <p>The whole island ships in one small Windows 11 x64 installer.</p>
             </div>
           </div>
-          <p class="stats-note">Measured in Sora's Phase&nbsp;0 engineering spikes on its development PC. Your numbers will depend on your hardware and what's running.</p>
+          <p class="proof-note">Measured in Sora's Phase 0 engineering spikes on its development PC. Your numbers will depend on your hardware and what's running.</p>
         </div>
-      </div>
 
-      <div class="ticker" aria-hidden="true">
-        <div class="ticker-track">
-          <div class="ticker-group">
-            <span>Spotify</span><i>✦</i><span>YouTube Music</span><i>✦</i><span>Synced lyrics</span><i>✦</i><span>Liquid-glass faders</span><i>✦</i><span>CPU &amp; GPU dials</span><i>✦</i><span>Gaming HUD</span><i>✦</i><span>Port killer</span><i>✦</i><span>Git status</span><i>✦</i><span>Clipboard shield</span><i>✦</i><span>Pomodoro</span><i>✦</i><span>Live Activities</span><i>✦</i><span>Floating Island</span><i>✦</i><span>Docked Notch</span><i>✦</i>
-          </div>
-          <div class="ticker-group">
-            <span>Spotify</span><i>✦</i><span>YouTube Music</span><i>✦</i><span>Synced lyrics</span><i>✦</i><span>Liquid-glass faders</span><i>✦</i><span>CPU &amp; GPU dials</span><i>✦</i><span>Gaming HUD</span><i>✦</i><span>Port killer</span><i>✦</i><span>Git status</span><i>✦</i><span>Clipboard shield</span><i>✦</i><span>Pomodoro</span><i>✦</i><span>Live Activities</span><i>✦</i><span>Floating Island</span><i>✦</i><span>Docked Notch</span><i>✦</i>
+        <div class="ticker" aria-hidden="true">
+          <div class="ticker-track">
+            <div class="ticker-group">
+              <span>Spotify</span><i></i><span>YouTube Music</span><i></i><span>Synced lyrics</span><i></i><span>Liquid-glass faders</span><i></i><span>CPU &amp; GPU dials</span><i></i><span>Gaming HUD</span><i></i><span>Port killer</span><i></i><span>Git status</span><i></i><span>Clipboard shield</span><i></i><span>Pomodoro</span><i></i><span>Live Activities</span><i></i><span>Floating Island</span><i></i><span>Docked Notch</span><i></i>
+            </div>
+            <div class="ticker-group">
+              <span>Spotify</span><i></i><span>YouTube Music</span><i></i><span>Synced lyrics</span><i></i><span>Liquid-glass faders</span><i></i><span>CPU &amp; GPU dials</span><i></i><span>Gaming HUD</span><i></i><span>Port killer</span><i></i><span>Git status</span><i></i><span>Clipboard shield</span><i></i><span>Pomodoro</span><i></i><span>Live Activities</span><i></i><span>Floating Island</span><i></i><span>Docked Notch</span><i></i>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Music -->
-    <section class="section section-music" id="music">
+    <section class="section section--light music-section" id="music">
       <div class="container">
-        <header class="section-head reveal">
-          <p class="eyebrow"><span class="eyebrow-num">01</span> Music &amp; media</p>
-          <div class="heading-row">
+        <div class="music-layout">
+          <div class="music-copy" data-reveal="left">
+            <p class="kicker"><span class="kicker-dot kicker-dot--amber"></span>Music &amp; media</p>
             <h2>Now playing,<br><span class="dim">with feeling.</span></h2>
             <p class="section-lede">Sora turns whatever is playing into the best-looking part of your desktop. Album art sets the palette; lyrics and live bars do the rest.</p>
+
+            <div class="feature-rows">
+              <article class="feature-row">
+                <span class="feature-ico feature-ico--amber" aria-hidden="true"><svg class="icon"><use href="#i-music"/></svg></span>
+                <div>
+                  <h3>Lyrics that keep up.</h3>
+                  <p>Word-by-word synced lyrics glow in time with the track, while audio-reactive bars rise and fall beside them.</p>
+                </div>
+              </article>
+              <article class="feature-row">
+                <span class="feature-ico feature-ico--rose" aria-hidden="true"><svg class="icon"><use href="#i-palette"/></svg></span>
+                <div>
+                  <h3>Album art sets the mood.</h3>
+                  <p>The island borrows its accent from the current cover, so every song shifts the atmosphere of your desktop.</p>
+                </div>
+              </article>
+              <article class="feature-row">
+                <span class="feature-ico feature-ico--blue" aria-hidden="true"><svg class="icon"><use href="#i-layers"/></svg></span>
+                <div>
+                  <h3>Every player in one place.</h3>
+                  <p>Spotify, YouTube Music, Apple Music and other apps that expose Windows media sessions — with transport, seeking and progress right in the island.</p>
+                </div>
+              </article>
+            </div>
           </div>
-        </header>
 
-        <div class="showcase-grid">
-          <figure class="showcase-visual reveal">
-            <div class="shot-frame shot-frame--light">
-              <img src="assets/img/media-expanded.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Sora expanded on a Windows 11 desktop as a music player, showing Golden Hour Drift by Kora, playback controls and glowing synced lyrics.">
+          <div class="music-visual" data-reveal="scale">
+            <div class="now-stage" id="now-stage" role="img" aria-label="Animated preview of the Sora music panel: Golden Hour Drift by Kora on Spotify, with synced lyrics and playback controls.">
+              <span class="now-glow now-glow--a" aria-hidden="true"></span>
+              <span class="now-glow now-glow--b" aria-hidden="true"></span>
+              <div class="now-panel">
+                <div class="now-left">
+                  <div class="now-top">
+                    <div class="now-cover" aria-hidden="true"></div>
+                    <div class="now-meta">
+                      <div class="now-title"><strong>Golden Hour Drift</strong><span class="now-source"><i></i>Spotify</span></div>
+                      <span class="now-artist">Kora</span>
+                      <div class="now-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+                    </div>
+                  </div>
+                  <div class="now-progress"><span class="now-progress-fill" data-now-progress></span></div>
+                  <div class="now-times"><span data-now-current>0:45</span><span data-now-remaining>-2:48</span></div>
+                  <div class="now-controls" aria-hidden="true">
+                    <span class="now-ctl now-ctl--ghost"><svg class="icon"><use href="#i-prev"/></svg></span>
+                    <span class="now-ctl now-ctl--play"><svg class="icon"><use href="#i-pause"/></svg></span>
+                    <span class="now-ctl now-ctl--ghost"><svg class="icon"><use href="#i-next"/></svg></span>
+                    <span class="now-ctl now-ctl--round"><svg class="icon"><use href="#i-volume"/></svg></span>
+                    <span class="now-ctl now-ctl--round"><svg class="icon"><use href="#i-layers"/></svg></span>
+                  </div>
+                </div>
+                <div class="now-lyrics" data-now-lyrics>
+                  <p>City lights humming outside the door</p>
+                  <p class="is-active">Hold on to silence, drift in the glow</p>
+                  <p>Midnight is calling, taking it slow</p>
+                </div>
+              </div>
+              <div class="now-dock" aria-hidden="true">
+                <span class="dock-grip"></span>
+                <span class="dock-item is-active"><svg class="icon"><use href="#i-music"/></svg></span>
+                <span class="dock-item"><svg class="icon"><use href="#i-pulse"/></svg></span>
+                <span class="dock-item"><svg class="icon"><use href="#i-sliders"/></svg></span>
+                <span class="dock-item"><svg class="icon"><use href="#i-clipboard"/></svg></span>
+                <span class="dock-item"><svg class="icon"><use href="#i-terminal"/></svg></span>
+                <span class="dock-item"><svg class="icon"><use href="#i-gamepad"/></svg></span>
+                <span class="dock-item dock-item--muted"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
+              </div>
+              <span class="preview-pill" aria-hidden="true"><i></i>Live UI preview</span>
             </div>
-            <div class="chip-row">
-              <span class="chip"><span class="chip-dot chip-dot--green"></span>Spotify</span>
-              <span class="chip"><span class="chip-dot chip-dot--red"></span>YouTube Music</span>
-              <span class="chip"><span class="chip-dot chip-dot--pink"></span>Apple Music</span>
-              <span class="chip">Any GSMTC session</span>
-            </div>
-          </figure>
 
-          <div class="feature-list reveal">
-            <article class="feature-item">
-              <div class="feature-icon feature-icon--amber"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg></div>
-              <div>
-                <h3>Lyrics that keep up.</h3>
-                <p>Word-by-word synced lyrics glow in time with the track, while live, audio-reactive bars rise and fall beside them.</p>
-              </div>
-            </article>
-            <article class="feature-item">
-              <div class="feature-icon feature-icon--rose"><svg class="icon" aria-hidden="true"><use href="#i-palette"/></svg></div>
-              <div>
-                <h3>Album art sets the mood.</h3>
-                <p>The island borrows its accent from the current cover, so every song subtly changes the atmosphere of your desktop.</p>
-              </div>
-            </article>
-            <article class="feature-item">
-              <div class="feature-icon feature-icon--blue"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></div>
-              <div>
-                <h3>Every player in one place.</h3>
-                <p>Spotify, YouTube Music, Apple Music and other apps that expose Windows media sessions — with transport, seeking and progress right in the island.</p>
-              </div>
-            </article>
+            <div class="chip-row" data-reveal>
+              <span class="chip"><i class="chip-dot chip-dot--green"></i>Spotify</span>
+              <span class="chip"><i class="chip-dot chip-dot--red"></i>YouTube Music</span>
+              <span class="chip"><i class="chip-dot chip-dot--rose"></i>Apple Music</span>
+              <span class="chip"><i class="chip-dot chip-dot--amber"></i>Any GSMTC session</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Control -->
-    <section class="section section-control" id="control">
-      <div class="dark-shell dark-shell--control">
-        <span class="shell-glow shell-glow--amber" aria-hidden="true"></span>
-        <span class="shell-glow shell-glow--blue" aria-hidden="true"></span>
-        <header class="section-head section-head--dark reveal">
-          <p class="eyebrow eyebrow--dark"><span class="eyebrow-num">02</span> Command &amp; control</p>
-          <div class="heading-row">
+    <!-- Control & system -->
+    <section class="section section--night control-section" id="control">
+      <span class="section-halo section-halo--amber" aria-hidden="true"></span>
+      <span class="section-halo section-halo--blue" aria-hidden="true"></span>
+      <div class="container">
+        <header class="section-head section-head--split" data-reveal>
+          <div>
+            <p class="kicker kicker--light"><span class="kicker-dot kicker-dot--amber"></span>Command &amp; control</p>
             <h2>Everything you reach for.<br><span class="dim-dark">One gesture away.</span></h2>
-            <p class="section-lede section-lede--dark">Volume, brightness, mic, Wi-Fi, Bluetooth and the real numbers behind your PC — each one expands from the island without breaking what you're doing.</p>
           </div>
+          <p class="section-lede section-lede--light">Volume, brightness, mic, Wi-Fi, Bluetooth and the real numbers behind your PC — each one expands from the island without breaking what you're doing.</p>
         </header>
 
-        <div class="duo-grid">
-          <figure class="duo-card duo-card--a reveal">
-            <div class="shot-frame shot-frame--dark">
-              <img src="assets/img/controls-expanded.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Sora Quick Controls panel with liquid-glass volume and brightness faders and toggles for sound, microphone, Wi-Fi and Bluetooth.">
+        <div class="control-grid">
+          <article class="glass-card control-card" data-reveal="up">
+            <div class="card-head">
+              <div>
+                <span class="card-eyebrow">Quick controls</span>
+                <h3>Shape the room.</h3>
+              </div>
+              <span class="preview-tag"><i></i>Interactive preview</span>
             </div>
-            <figcaption><span class="fig-dot fig-dot--amber"></span><strong>Quick Controls</strong><span>Liquid-glass faders and system toggles</span></figcaption>
-          </figure>
-          <figure class="duo-card duo-card--b reveal">
-            <div class="shot-frame shot-frame--dark">
-              <img src="assets/img/system-expanded.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Sora System panel showing live CPU, GPU and memory dials, per-core load bars and network rates.">
+            <p class="card-sub">Drag the faders. Tap a tile to toggle it.</p>
+
+            <div class="control-demo">
+              <div class="faders">
+                <div class="fader" data-fader="volume" style="--val:72">
+                  <span class="fader-num" data-fader-num>72</span>
+                  <div class="fader-rail"><span class="fader-fill"></span></div>
+                  <input class="fader-input" type="range" min="0" max="100" value="72" aria-label="Volume" data-fader-input="volume">
+                  <span class="fader-ico" aria-hidden="true"><svg class="icon"><use href="#i-volume"/></svg></span>
+                </div>
+                <div class="fader" data-fader="brightness" style="--val:84">
+                  <span class="fader-num" data-fader-num>84</span>
+                  <div class="fader-rail"><span class="fader-fill"></span></div>
+                  <input class="fader-input" type="range" min="0" max="100" value="84" aria-label="Display brightness" data-fader-input="brightness">
+                  <span class="fader-ico" aria-hidden="true"><svg class="icon"><use href="#i-sun"/></svg></span>
+                </div>
+              </div>
+
+              <div class="toggles">
+                <button class="toggle-tile is-on" type="button" data-toggle="sound" aria-pressed="true">
+                  <span class="toggle-ico" aria-hidden="true"><svg class="icon"><use href="#i-volume"/></svg></span>
+                  <span class="toggle-text"><strong>Sound</strong><span data-sound-state>72%</span></span>
+                </button>
+                <button class="toggle-tile is-on" type="button" data-toggle="mic" aria-pressed="true">
+                  <span class="toggle-ico" aria-hidden="true"><svg class="icon"><use href="#i-mic"/></svg></span>
+                  <span class="toggle-text"><strong>Microphone</strong><span data-toggle-state>Active</span></span>
+                </button>
+                <button class="toggle-tile is-on" type="button" data-toggle="wifi" aria-pressed="true">
+                  <span class="toggle-ico" aria-hidden="true"><svg class="icon"><use href="#i-wifi"/></svg></span>
+                  <span class="toggle-text"><strong>Wi-Fi</strong><span data-toggle-state>On</span></span>
+                </button>
+                <button class="toggle-tile is-on" type="button" data-toggle="bluetooth" aria-pressed="true">
+                  <span class="toggle-ico" aria-hidden="true"><svg class="icon"><use href="#i-bluetooth"/></svg></span>
+                  <span class="toggle-text"><strong>Bluetooth</strong><span data-toggle-state>On</span></span>
+                </button>
+              </div>
             </div>
-            <figcaption><span class="fig-dot fig-dot--blue"></span><strong>System</strong><span>Live hardware stats with per-core load</span></figcaption>
-          </figure>
+
+            <div class="control-foot">
+              <span><i class="status-dot status-dot--amber"></i>Real controls, glass finish</span>
+              <span>Drag to adjust · tap to toggle</span>
+            </div>
+          </article>
+
+          <article class="glass-card system-card" data-reveal="up" style="--reveal-delay:110ms">
+            <div class="card-head">
+              <div>
+                <span class="card-eyebrow">System</span>
+                <h3>Your PC, in real time.</h3>
+              </div>
+              <span class="preview-tag preview-tag--blue"><i></i>Animated telemetry</span>
+            </div>
+
+            <div class="sys-gauges" data-sys>
+              <div class="sys-gauge sys-gauge--mint" data-gauge="cpu" data-value="28">
+                <div class="sys-dial">
+                  <svg viewBox="0 0 110 110" aria-hidden="true">
+                    <circle class="sys-track" cx="55" cy="55" r="44"/>
+                    <circle class="sys-arc" cx="55" cy="55" r="44" style="stroke-dashoffset:199.05"/>
+                  </svg>
+                  <div class="sys-val"><strong data-gauge-value>28<small>%</small></strong><span>4.85 GHz</span></div>
+                </div>
+                <b>CPU</b><span class="sys-pill">54°C · 48W</span>
+              </div>
+              <div class="sys-gauge sys-gauge--amber" data-gauge="gpu" data-value="74">
+                <div class="sys-dial">
+                  <svg viewBox="0 0 110 110" aria-hidden="true">
+                    <circle class="sys-track" cx="55" cy="55" r="44"/>
+                    <circle class="sys-arc" cx="55" cy="55" r="44" style="stroke-dashoffset:71.88"/>
+                  </svg>
+                  <div class="sys-val"><strong data-gauge-value>74<small>%</small></strong><span>61°C · 242W</span></div>
+                </div>
+                <b>RTX 5070 Ti</b><span class="sys-pill">9.2/16G VRAM</span>
+              </div>
+              <div class="sys-gauge sys-gauge--mint" data-gauge="memory" data-value="29">
+                <div class="sys-dial">
+                  <svg viewBox="0 0 110 110" aria-hidden="true">
+                    <circle class="sys-track" cx="55" cy="55" r="44"/>
+                    <circle class="sys-arc" cx="55" cy="55" r="44" style="stroke-dashoffset:196.29"/>
+                  </svg>
+                  <div class="sys-val"><strong data-gauge-value>29<small>%</small></strong><span>18/64G</span></div>
+                </div>
+                <b>Memory</b><span class="sys-pill">18/64G</span>
+              </div>
+            </div>
+
+            <div class="sys-net">
+              <span>NET</span>
+              <i class="net-dots" aria-hidden="true"></i>
+              <span><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><b data-net-down>84 MB/s</b></span>
+              <span><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg><b data-net-up>14 MB/s</b></span>
+            </div>
+
+            <div class="control-foot">
+              <span><i class="status-dot status-dot--mint"></i>Animated sample values</span>
+              <span>NVML · PDH · optional HWiNFO64</span>
+            </div>
+          </article>
         </div>
 
-        <div class="notes-grid reveal">
-          <article class="note-card">
-            <div class="note-icon note-icon--amber"><svg class="icon" aria-hidden="true"><use href="#i-volume"/></svg></div>
+        <div class="control-notes">
+          <article data-reveal style="--reveal-delay:0ms">
+            <span class="note-ico note-ico--amber" aria-hidden="true"><svg class="icon"><use href="#i-volume"/></svg></span>
             <h3>Faders with real feel.</h3>
             <p>Drag volume and display brightness on liquid-glass sliders, then toggle your mic, Wi-Fi or Bluetooth in a tap — no digging through menus.</p>
           </article>
-          <article class="note-card">
-            <div class="note-icon note-icon--blue"><svg class="icon" aria-hidden="true"><use href="#i-cpu"/></svg></div>
+          <article data-reveal style="--reveal-delay:90ms">
+            <span class="note-ico note-ico--blue" aria-hidden="true"><svg class="icon"><use href="#i-cpu"/></svg></span>
             <h3>Your hardware, live.</h3>
             <p>CPU, memory, GPU, network, disk and battery. GPU stats come from NVML; CPU temperatures light up when HWiNFO64 is running.</p>
           </article>
-          <article class="note-card">
-            <div class="note-icon note-icon--emerald"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></div>
+          <article data-reveal style="--reveal-delay:180ms">
+            <span class="note-ico note-ico--mint" aria-hidden="true"><svg class="icon"><use href="#i-shield"/></svg></span>
             <h3>Honest by design.</h3>
             <p>If a sensor isn't available on your PC, Sora says so instead of showing a made-up reading. No fake metrics, ever.</p>
           </article>
@@ -359,72 +658,139 @@
     </section>
 
     <!-- Personality & tools -->
-    <section class="section section-personality" id="personality">
+    <section class="section section--light personality-section" id="personality">
       <div class="container">
-        <header class="section-head reveal">
-          <p class="eyebrow"><span class="eyebrow-num">03</span> Personality &amp; productivity</p>
-          <div class="heading-row">
+        <header class="section-head section-head--split" data-reveal>
+          <div>
+            <p class="kicker"><span class="kicker-dot kicker-dot--rose"></span>Personality &amp; productivity</p>
             <h2>A tiny roommate.<br><span class="dim">A sharper toolkit.</span></h2>
-            <p class="section-lede">Sora is useful all day and a little delightful in between. A pixel cat keeps you company while clipboard history, notes and timers stay one click from the top of your screen.</p>
           </div>
+          <p class="section-lede">Sora is useful all day and a little delightful in between. A pixel cat keeps you company while clipboard history, notes and timers stay one click from the top of your screen.</p>
         </header>
 
-        <div class="cozy-grid">
-          <article class="cat-card reveal">
-            <div class="cat-copy">
-              <span class="card-kicker"><svg class="icon" aria-hidden="true"><use href="#i-cat"/></svg> Pixel cat</span>
-              <h3>Curled up when you're away.<br> Stretched out when you're back.</h3>
-              <p>Sora's tiny roommate naps in the island while you work, then wakes with a big stretch when you hover. It's a small thing. It changes the whole mood.</p>
+        <article class="cat-card" data-reveal>
+          <div class="cat-copy">
+            <span class="mini-tag mini-tag--glass"><svg class="icon" aria-hidden="true"><use href="#i-cat"/></svg>Pixel cat</span>
+            <h3>Curled up when you're away.<br>Stretched out when you're back.</h3>
+            <p>Sora's tiny roommate naps in the island while you work, then wakes with a big stretch when you hover. It's a small thing. It changes the whole mood.</p>
+            <span class="cat-hint"><i aria-hidden="true"></i>Hover or tap the island to wake it</span>
+          </div>
+
+          <div class="cat-scene" id="cat-scene" role="button" tabindex="0" aria-pressed="false" aria-label="Pixel cat preview: sleeping. Activate to wake the cat.">
+            <svg class="cat-landscape" viewBox="0 0 720 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="catWater" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#2b252b"/>
+                  <stop offset="0.34" stop-color="#8e5e47"/>
+                  <stop offset="0.72" stop-color="#3f3640"/>
+                  <stop offset="1" stop-color="#171b25"/>
+                </linearGradient>
+                <radialGradient id="catSun" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#ffdca8" stop-opacity="0.95"/>
+                  <stop offset="0.55" stop-color="#f6a466" stop-opacity="0.5"/>
+                  <stop offset="1" stop-color="#e58358" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <circle cx="492" cy="226" r="150" fill="url(#catSun)"/>
+              <path d="M0 250 L58 228 L112 236 L176 206 L246 240 L308 222 L376 248 L432 236 L486 250 L540 232 L596 244 L652 220 L720 250 L720 420 L0 420Z" fill="#2e252d" opacity="0.82"/>
+              <path d="M0 266 L70 250 L132 262 L212 244 L292 266 L366 248 L448 268 L520 252 L602 268 L666 250 L720 262 L720 420 L0 420Z" fill="#1d1a23"/>
+              <rect x="0" y="262" width="720" height="158" fill="url(#catWater)"/>
+              <ellipse cx="492" cy="322" rx="86" ry="10" fill="#f6ad74" opacity="0.2"/>
+              <ellipse cx="492" cy="342" rx="58" ry="5" fill="#f6ad74" opacity="0.14"/>
+              <ellipse cx="492" cy="362" rx="34" ry="3" fill="#f6ad74" opacity="0.1"/>
+            </svg>
+
+            <div class="cat-island">
+              <span class="cat-dot" aria-hidden="true"></span>
+              <span class="cat-clock js-clock">15:07</span>
+              <span class="cat-art-wrap" aria-hidden="true">
+                <svg class="cat-art cat-art--sleep" viewBox="0 0 36 22">
+                  <g fill="currentColor">
+                    <rect x="6" y="9" width="18" height="6"/><rect x="4" y="11" width="24" height="5"/><rect x="7" y="16" width="20" height="2"/>
+                    <rect x="21" y="5" width="4" height="4"/><rect x="28" y="5" width="4" height="4"/><rect x="20" y="7" width="13" height="7"/>
+                    <rect x="2" y="13" width="5" height="2"/><rect x="1" y="11" width="2" height="3"/>
+                  </g>
+                  <g fill="#0b0e15"><rect x="23" y="10" width="2" height="1"/><rect x="29" y="10" width="2" height="1"/><rect x="26" y="12" width="1" height="1"/></g>
+                </svg>
+                <svg class="cat-art cat-art--awake" viewBox="0 0 42 26">
+                  <g fill="currentColor">
+                    <rect x="9" y="11" width="22" height="8"/><rect x="7" y="13" width="26" height="6"/>
+                    <rect x="27" y="5" width="4" height="4"/><rect x="34" y="5" width="4" height="4"/><rect x="26" y="7" width="13" height="8"/>
+                    <rect x="33" y="15" width="3" height="8"/><rect x="37" y="18" width="4" height="5"/>
+                    <rect x="9" y="18" width="4" height="5"/><rect x="3" y="6" width="2" height="9"/><rect x="4" y="4" width="3" height="3"/>
+                  </g>
+                  <g fill="#0b0e15"><rect x="29" y="9" width="2" height="2"/><rect x="35" y="9" width="2" height="2"/><rect x="32" y="12" width="1" height="1"/></g>
+                </svg>
+              </span>
+              <span class="cat-sep" aria-hidden="true"></span>
+              <span class="cat-date js-short-date">Thu 24 Dec</span>
             </div>
-            <div class="cat-view">
-              <div class="cat-frame" id="cat-frame">
-                <img class="cat-shot is-active" data-cat="idle" src="assets/img/island-sleeping.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Sora collapsed as a floating island with the pixel cat napping over a calm sunset lake wallpaper.">
-                <img class="cat-shot" data-cat="hover" src="assets/img/island-awake.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Sora's pixel cat awake and stretching in the floating island over a calm sunset lake wallpaper.">
-              </div>
-              <div class="seg-control" role="group" aria-label="Preview the pixel cat pose">
-                <button class="seg-btn is-active" type="button" data-cat-btn="idle" aria-pressed="true">Idle · napping</button>
-                <button class="seg-btn" type="button" data-cat-btn="hover" aria-pressed="false">Hover · stretch</button>
-              </div>
+
+            <div class="cat-zzz" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></div>
+            <div class="cat-tip" aria-hidden="true">
+              <span class="js-clock-seconds">15:07:12</span><span>·</span><span class="js-long-date">Thursday, 24 December 2026</span><span>·</span><span class="cat-tip-state"><i></i><span data-cat-status>Idle</span></span>
             </div>
+          </div>
+        </article>
+
+        <div class="tools-bento">
+          <article class="tool-card tool-card--clipboard" data-reveal>
+            <div class="tool-visual clipboard-visual" aria-hidden="true">
+              <div class="clip-row"><span class="clip-badge">TXT</span><span>Release notes</span><em>Copied</em></div>
+              <div class="clip-row clip-row--shield"><span class="clip-badge"><svg class="icon"><use href="#i-lock"/></svg></span><span>••••••••••••••</span><em>Shielded</em></div>
+              <div class="clip-row"><span class="clip-badge">IMG</span><span>sora-og.png</span><em>Copied</em></div>
+              <span class="clip-scan"></span>
+            </div>
+            <span class="mini-tag mini-tag--amber"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg>Clipboard</span>
+            <h3>Clipboard, with a bodyguard.</h3>
+            <p>Searchable history for text and images, with a password shield and automatic exclusion for password managers. Sensitive clipboard formats stay out of the list.</p>
           </article>
 
-          <div class="tool-stack">
-            <article class="tool-card tool-card--white reveal">
-              <div class="tool-icon tool-icon--amber"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg></div>
-              <div>
-                <h3>Clipboard, with a bodyguard.</h3>
-                <p>Searchable history for text and images, with a password shield and automatic exclusion for password managers. Sensitive clipboard formats stay out of the list.</p>
+          <article class="tool-card tool-card--notes" data-reveal style="--reveal-delay:90ms">
+            <div class="tool-visual todo-visual">
+              <div class="todo-head"><span>Today</span><span class="todo-timer"><i aria-hidden="true"></i>Focus · 24:38</span></div>
+              <ul class="todo-list">
+                <li><button class="todo-check is-done" type="button" aria-pressed="true" aria-label="Toggle task: Ship v0.1.3"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></button><span>Ship v0.1.3</span></li>
+                <li><button class="todo-check" type="button" aria-pressed="false" aria-label="Toggle task: Reply to Dodo email"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></button><span>Reply to Dodo email</span></li>
+                <li><button class="todo-check" type="button" aria-pressed="false" aria-label="Toggle task: Water the pixel cat"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></button><span>Water the pixel cat</span></li>
+              </ul>
+            </div>
+            <span class="mini-tag mini-tag--mint"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg>Notes &amp; focus</span>
+            <h3>Notes, timers, tunnel vision.</h3>
+            <p>Jot a quick note, tick off a checklist, set a timer or start a Pomodoro — without opening another window.</p>
+          </article>
+
+          <article class="tool-card tool-card--live" data-reveal style="--reveal-delay:180ms">
+            <div class="tool-visual live-visual" aria-hidden="true">
+              <div class="live-pill">
+                <span class="live-ico"><svg class="icon"><use href="#i-bolt"/></svg></span>
+                <div><strong>Compiling Sora</strong><span>cargo build --release</span></div>
+                <em>68%</em>
               </div>
-            </article>
-            <article class="tool-card tool-card--mint reveal">
-              <div class="tool-icon tool-icon--emerald"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg></div>
-              <div>
-                <h3>Notes, timers, tunnel vision.</h3>
-                <p>Jot a quick note, tick off a checklist, set a timer or start a Pomodoro — without opening another window.</p>
-              </div>
-            </article>
-            <article class="tool-card tool-card--blue reveal">
-              <div class="tool-icon tool-icon--blue"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg></div>
-              <div>
-                <h3>Live Activities for anything.</h3>
-                <p>Send progress from builds, deploys, downloads or your own scripts straight into the pill. One command is all it takes.</p>
-                <div class="inline-code"><code>notch run cargo build --release</code></div>
-              </div>
-            </article>
-          </div>
+              <div class="live-bar"><i></i></div>
+            </div>
+            <span class="mini-tag mini-tag--dark"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg>Live activities</span>
+            <h3>Progress that lives in the pill.</h3>
+            <p>Send updates from builds, deploys, downloads or your own scripts straight into the island. One command is all it takes.</p>
+            <div class="inline-command">
+              <code>notch run cargo build --release</code>
+              <button class="copy-btn copy-btn--mini" type="button" data-copy-text="notch run cargo build --release" aria-label="Copy command"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Gaming -->
-    <section class="section section-gaming" id="gaming">
-      <div class="dark-shell dark-shell--gaming">
-        <span class="shell-glow shell-glow--emerald" aria-hidden="true"></span>
-        <div class="gaming-grid">
-          <div class="gaming-copy reveal">
-            <p class="eyebrow eyebrow--dark eyebrow--emerald"><span class="eyebrow-num">04</span> Gaming HUD</p>
+    <!-- Gaming HUD -->
+    <section class="section section--night gaming-section" id="gaming">
+      <div class="gaming-bg-glow" aria-hidden="true"></div>
+      <div class="container">
+        <div class="gaming-layout">
+          <div class="gaming-copy" data-reveal="left">
+            <p class="kicker kicker--light"><span class="kicker-dot kicker-dot--mint"></span>Gaming HUD</p>
             <h2>Your frame rate,<br><span class="dim-dark">always in sight.</span></h2>
-            <p class="section-lede section-lede--dark">Sora overlays live telemetry on top of your game without stealing a single click. Know your FPS, frametimes, thermals and ping at a glance — then get back to the match.</p>
+            <p class="section-lede section-lede--light">Sora overlays live telemetry on top of your game without stealing a single click. Know your FPS, frametimes, thermals and ping at a glance — then get back to the match.</p>
+
             <ul class="gaming-list">
               <li>
                 <span class="g-check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
@@ -439,67 +805,171 @@
                 <p><strong>Honest telemetry.</strong> NVIDIA GPU stats come through NVML; system counters cover the rest. If a sensor is missing, Sora doesn't invent one.</p>
               </li>
             </ul>
+
+            <div class="gaming-tags" aria-label="Gaming HUD details">
+              <span>Borderless overlay</span>
+              <span>Non-interactive</span>
+              <span>NVML telemetry</span>
+            </div>
           </div>
 
-          <figure class="gaming-visual reveal">
-            <div class="gaming-frame">
-              <img src="assets/img/gaming-expanded.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Sora Gaming HUD over a dark fantasy game scene, showing 238 FPS, a frametime graph, GPU temperature and load, VRAM, RAM and 13 ms ping.">
+          <div class="game-visual" data-reveal="scale">
+            <div class="game-frame" role="img" aria-label="Animated preview of Sora's Gaming HUD over a snowy mountain bridge scene: around 238 FPS, 4.2 millisecond frametimes, GPU and CPU load bars, VRAM and RAM totals, and ping around 13 milliseconds.">
+              <div class="game-bg" aria-hidden="true"></div>
+              <div class="game-shade" aria-hidden="true"></div>
+
+              <div class="hud" aria-hidden="true">
+                <div class="hud-top">
+                  <span class="hud-badge">HUD</span>
+                  <span class="hud-hub">Hub 1</span>
+                  <span class="hud-exe"><i></i>Cyberpunk2077.exe</span>
+                  <span class="hud-on"><i></i>Overlay On</span>
+                </div>
+                <div class="hud-body">
+                  <div class="hud-left">
+                    <div class="hud-fps">
+                      <strong data-hud-fps>238</strong>
+                      <span><b>FPS</b><em data-hud-ms>4.2 ms</em></span>
+                    </div>
+                    <div class="hud-frame-meta"><span>FRAMETIME</span><em data-hud-frame-meta>min 4.2 · avg 4.2 ms</em></div>
+                    <div class="hud-bars" data-hud-bars>
+                      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                    </div>
+                  </div>
+                  <div class="hud-right">
+                    <div class="hud-stat">
+                      <div><span>GPU</span><b data-hud-gpu>61°C · 74%</b></div>
+                      <i><span data-hud-gpu-bar style="width:74%"></span></i>
+                    </div>
+                    <div class="hud-stat">
+                      <div><span>CPU</span><b data-hud-cpu>34%</b></div>
+                      <i><span data-hud-cpu-bar style="width:34%"></span></i>
+                    </div>
+                    <div class="hud-stat">
+                      <div><span>VRAM</span><b>9.2/16 GB</b></div>
+                      <i><span style="width:58%"></span></i>
+                    </div>
+                    <div class="hud-stat">
+                      <div><span>RAM</span><b>20.4/64 GB</b></div>
+                      <i><span style="width:32%"></span></i>
+                    </div>
+                    <div class="hud-ping">
+                      <span>PING</span>
+                      <em class="hud-signal"><i></i><i></i><i></i><i></i></em>
+                      <b data-hud-ping>13 ms</b>
+                      <span class="hud-refresh"><svg class="icon"><use href="#i-refresh"/></svg></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <span class="game-caption"><i></i>Demo capture · HUD values animated</span>
             </div>
-            <figcaption><span class="live-dot" aria-hidden="true"></span> Demo capture · Gaming HUD overlay on</figcaption>
-          </figure>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Developers -->
-    <section class="section section-devs" id="developers">
+    <!-- Developer deck -->
+    <section class="section section--light dev-section" id="developers">
       <div class="container">
-        <header class="section-head reveal">
-          <p class="eyebrow"><span class="eyebrow-num">05</span> Developer deck</p>
-          <div class="heading-row">
+        <header class="section-head section-head--split" data-reveal>
+          <div>
+            <p class="kicker"><span class="kicker-dot kicker-dot--blue"></span>Developer deck</p>
             <h2>From stuck port<br><span class="dim">to shipped build.</span></h2>
-            <p class="section-lede">Sora started as a tool for its own maker. The developer deck keeps the messy parts of local development — orphaned ports, long builds, scattered terminals — close at hand.</p>
           </div>
+          <p class="section-lede">Sora started as a tool for its own maker. The developer deck keeps the messy parts of local development — orphaned ports, long builds, scattered terminals — close at hand.</p>
         </header>
 
-        <div class="dev-grid">
-          <div class="dev-features reveal">
+        <div class="dev-layout">
+          <div class="dev-copy" data-reveal="left">
             <article class="dev-feature">
-              <div class="dev-feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg></div>
+              <span class="feature-ico feature-ico--amber" aria-hidden="true"><svg class="icon"><use href="#i-terminal"/></svg></span>
               <div>
                 <h3>Ports, handled.</h3>
                 <p>See what's listening on <code>:3000</code>, <code>:5173</code> or any port. Open it in your browser or kill the process with one click.</p>
               </div>
             </article>
             <article class="dev-feature">
-              <div class="dev-feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-git"/></svg></div>
+              <span class="feature-ico feature-ico--blue" aria-hidden="true"><svg class="icon"><use href="#i-git"/></svg></span>
               <div>
                 <h3>Projects, one launch away.</h3>
                 <p>Open a project with its terminal profile, then keep an eye on Git status and changes from the deck while you work.</p>
               </div>
             </article>
             <article class="dev-feature">
-              <div class="dev-feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg></div>
+              <span class="feature-ico feature-ico--rose" aria-hidden="true"><svg class="icon"><use href="#i-bolt"/></svg></span>
               <div>
                 <h3>Build progress that reports in.</h3>
                 <p>Wrap a command with <code>notch run</code> and Sora streams its progress into the island and Dev deck while you keep working.</p>
               </div>
             </article>
+            <a class="text-link" href="#dev-api">See the local API <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
           </div>
 
-          <figure class="showcase-visual dev-visual reveal">
-            <div class="shot-frame shot-frame--light">
-              <img src="assets/img/dev-ports.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Sora Developer deck open to the Ports tab, listing a Node dev server on port 3000, vite on 5173 and cargo run on 8080 with Open and Kill buttons.">
+          <div class="dev-deck" data-reveal="up">
+            <div class="deck-window">
+              <div class="deck-top">
+                <div class="deck-tabs" aria-hidden="true">
+                  <span class="deck-tab is-active">Ports <span class="deck-count" data-port-count>3</span></span>
+                  <span class="deck-tab">Build</span>
+                  <span class="deck-tab">Launch</span>
+                </div>
+                <span class="deck-repo"><i></i>sora-windows<svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
+              </div>
+              <div class="deck-sub">
+                <div class="deck-filters" aria-hidden="true"><span class="deck-filter is-active">Dev</span><span class="deck-filter">All</span></div>
+                <button class="deck-reset" type="button" id="ports-reset" hidden><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>Reset demo</button>
+              </div>
+
+              <div class="port-list" id="port-list">
+                <div class="port-row" data-port-row="3000">
+                  <span class="port-dot" aria-hidden="true"></span>
+                  <strong>:3000</strong>
+                  <span class="port-proc">node.exe</span>
+                  <em>127.0.0.1</em>
+                  <span class="port-actions">
+                    <button class="port-btn port-btn--open" type="button" data-port-action="open" data-port="3000" aria-label="Simulate opening port 3000">Open <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button>
+                    <button class="port-btn port-btn--kill" type="button" data-port-action="kill" data-port="3000" aria-label="Simulate killing process on port 3000">Kill</button>
+                  </span>
+                </div>
+                <div class="port-row" data-port-row="5173">
+                  <span class="port-dot" aria-hidden="true"></span>
+                  <strong>:5173</strong>
+                  <span class="port-proc">vite</span>
+                  <em>127.0.0.1</em>
+                  <span class="port-actions">
+                    <button class="port-btn port-btn--open" type="button" data-port-action="open" data-port="5173" aria-label="Simulate opening port 5173">Open <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button>
+                    <button class="port-btn port-btn--kill" type="button" data-port-action="kill" data-port="5173" aria-label="Simulate killing process on port 5173">Kill</button>
+                  </span>
+                </div>
+                <div class="port-row is-warn" data-port-row="8080">
+                  <span class="port-dot" aria-hidden="true"></span>
+                  <strong>:8080</strong>
+                  <span class="port-proc">cargo-run.exe</span>
+                  <em>0.0.0.0:0 · Exposed</em>
+                  <span class="port-actions">
+                    <button class="port-btn port-btn--open" type="button" data-port-action="open" data-port="8080" aria-label="Simulate opening port 8080">Open <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button>
+                    <button class="port-btn port-btn--kill" type="button" data-port-action="kill" data-port="8080" aria-label="Simulate killing process on port 8080">Kill</button>
+                  </span>
+                </div>
+              </div>
+
+              <div class="deck-empty" id="deck-empty" hidden>
+                <span>No listening ports left in this demo.</span>
+                <button class="deck-reset deck-reset--inline" type="button" data-ports-reset>Reset demo</button>
+              </div>
+              <p class="deck-toast" id="deck-toast" role="status" aria-live="polite"></p>
+              <div class="deck-foot"><span class="live-dot" aria-hidden="true"></span>Sample deck · Open and Kill are simulated</div>
             </div>
-            <figcaption class="shot-caption"><span class="fig-dot fig-dot--amber"></span> Developer deck — Ports, Git, Build and Launch in one panel.</figcaption>
-          </figure>
+          </div>
         </div>
 
-        <div class="pipe-panel reveal">
+        <div class="api-panel" id="dev-api" data-reveal>
           <div class="code-window">
-            <div class="code-bar">
+            <div class="code-head">
               <div class="code-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-              <span class="code-title">PowerShell — live-activities.ps1</span>
+              <span>PowerShell — live-activities.ps1</span>
               <button class="copy-btn" type="button" data-copy-target="snippet-activities" aria-label="Copy Live Activities commands">
                 <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span>
               </button>
@@ -508,40 +978,46 @@
 <span class="c-cmd">notch</span> run cargo build --release
 
 <span class="c-com"># Publish your own Live Activity</span>
-<span class="c-cmd">notch</span> activity set deploy <span class="c-str">"Deploying..."</span> <span class="c-str">"#A78BFA"</span>
+<span class="c-cmd">notch</span> activity set deploy <span class="c-str">"Deploying..."</span> <span class="c-str">"#FF9A3C"</span>
 
 <span class="c-com"># Clear it when you're done</span>
 <span class="c-cmd">notch</span> activity clear deploy</code></pre>
           </div>
-          <div class="pipe-copy">
-            <p class="eyebrow eyebrow--code"><span class="eyebrow-num">API</span> Local &amp; zero-polling</p>
+          <div class="api-copy">
+            <p class="kicker kicker--light"><span class="kicker-dot kicker-dot--blue"></span>Local API · zero polling</p>
             <h3>A pipe for your own tools.</h3>
-            <p class="pipe-text">Anything that can write a line of JSON can talk to Sora. Publish a Live Activity over a local Windows named pipe — no SDK, no network, no polling.</p>
-            <ul class="pipe-list">
-              <li><span>Pipe</span><code>\\.\pipe\notch-ipc-v1</code></li>
-              <li><span>Format</span><em>UTF-8 · one JSON object per line</em></li>
-              <li><span>Controls</span><em>Accent color, priority and auto-parsed progress</em></li>
-            </ul>
+            <p>Anything that can write a line of JSON can talk to Sora. Publish a Live Activity over a local Windows named pipe — no SDK, no network, no polling.</p>
+            <dl class="api-facts">
+              <div><dt>Pipe</dt><dd><code>\\.\pipe\notch-ipc-v1</code></dd></div>
+              <div><dt>Format</dt><dd>UTF-8 · one JSON object per line</dd></div>
+              <div><dt>Controls</dt><dd>Accent colour, priority and auto-parsed progress</dd></div>
+            </dl>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Under the hood -->
-    <section class="section section-bento" id="under-the-hood">
+    <section class="section section--night bento-section" id="under-the-hood">
+      <span class="section-halo section-halo--amber section-halo--right" aria-hidden="true"></span>
       <div class="container">
-        <header class="section-head section-head--center reveal">
-          <p class="eyebrow"><span class="eyebrow-num">06</span> Under the hood</p>
-          <h2>Small on your desktop.<br><span class="dim">Serious under the hood.</span></h2>
-          <p class="section-lede section-lede--center">No Electron. No animation runtime. No polling loops. Just a native Rust core, a lean Svelte 5 interface and a lot of care about what happens in the 99% of the time you aren't looking at it.</p>
+        <header class="section-head section-head--split" data-reveal>
+          <div>
+            <p class="kicker kicker--light"><span class="kicker-dot kicker-dot--amber"></span>Under the hood</p>
+            <h2>Small on your desktop.<br><span class="dim-dark">Serious under the hood.</span></h2>
+          </div>
+          <p class="section-lede section-lede--light">No Electron. No animation runtime. No polling loops. Just a native Rust core, a lean Svelte 5 interface and a lot of care about what happens in the 99% of the time you aren't looking at it.</p>
         </header>
 
         <div class="bento-grid">
-          <article class="bento bento-rust reveal">
-            <div class="bento-rust-top">
-              <span class="bento-tag bento-tag--dark">Native core</span>
-              <h3>Rust core. Svelte 5 face.</h3>
+          <article class="bento bento--rust" data-reveal="up">
+            <div class="bento-rust-copy">
+              <span class="mini-tag mini-tag--ink">Native core</span>
+              <h3>Rust core.<br>Svelte 5 face.</h3>
               <p>Tauri 2 hosts a compiled Svelte 5 interface in WebView2, driven by a Rust event bus. No bundled browser, no animation library, no bloat.</p>
+              <div class="tech-chips" aria-label="Technology stack">
+                <span>Tauri 2</span><span>Rust event bus</span><span>Svelte 5</span><span>WebView2</span><span>No Electron</span>
+              </div>
             </div>
             <div class="memory-meter" role="img" aria-label="Private working set: 65.6 megabytes, comfortably under the 100 megabyte budget">
               <div class="meter-head"><span>Private working set</span><strong>65.6 MB <em>/ 100 MB budget</em></strong></div>
@@ -550,59 +1026,89 @@
             </div>
           </article>
 
-          <article class="bento bento-shapes reveal">
-            <span class="bento-tag">Two silhouettes</span>
+          <article class="bento bento--shapes" data-reveal="up" style="--reveal-delay:90ms">
+            <span class="mini-tag mini-tag--glass">Two silhouettes</span>
             <h3>Floating Island or Docked Notch.</h3>
             <p>Pick the one that fits your setup, choose a monitor and dial in the scale.</p>
-            <div class="shape-stage" aria-hidden="true">
-              <div class="shape-cell shape-cell--float">
-                <div class="shape-demo"><span class="sd-dot"></span><span class="sd-time">15:07</span><span class="sd-mark"></span><span class="sd-date">Thu 24 Dec</span></div>
+            <div class="shape-canvas" data-shape-canvas>
+              <span class="shape-screen-label" aria-hidden="true">SORA · DESKTOP</span>
+              <div class="shape-object" aria-hidden="true">
+                <i class="shape-dot"></i>
+                <span class="shape-time js-clock">15:07</span>
+                <img src="assets/img/sora-mark.svg" width="16" height="16" alt="">
+                <span class="shape-bar"></span>
+                <span class="shape-date js-short-date">Thu 24 Dec</span>
               </div>
-              <div class="shape-cell shape-cell--notch">
-                <div class="shape-demo"><span class="sd-dot"></span><span class="sd-time">15:07</span><span class="sd-mark"></span><span class="sd-date">Thu 24 Dec</span></div>
+              <div class="shape-switch" role="group" aria-label="Preview island silhouette">
+                <button class="switch-btn is-active" type="button" data-shape-btn="float" aria-pressed="true">Floating Island</button>
+                <button class="switch-btn" type="button" data-shape-btn="notch" aria-pressed="false">Docked Notch</button>
               </div>
             </div>
-            <div class="shape-labels" aria-hidden="true"><span>Floating Island</span><span>Docked Notch</span></div>
           </article>
 
-          <article class="bento bento-themes reveal">
-            <span class="bento-tag">Obsidian &amp; Glass</span>
-            <h3>Two finishes. Zero friction.</h3>
-            <p>Go dark with Obsidian or light with Glass. Both follow Windows light and dark mode.</p>
-            <div class="theme-swatch" aria-hidden="true">
-              <div class="swatch swatch--obsidian"><span></span><i></i></div>
-              <div class="swatch swatch--glass"><span></span><i></i></div>
+          <article class="bento bento--themes" data-reveal="up" style="--reveal-delay:40ms">
+            <div class="bento-card-copy">
+              <span class="mini-tag mini-tag--outline">Obsidian &amp; Glass</span>
+              <h3>Two finishes. Zero friction.</h3>
+              <p>Go dark with Obsidian or light with Glass. Both follow Windows light and dark mode.</p>
+            </div>
+            <div class="theme-demo" data-theme-demo>
+              <div class="theme-preview" aria-hidden="true">
+                <div class="theme-preview-island">
+                  <i></i><strong>15:07</strong><span></span><em>Thu 24 Dec</em>
+                </div>
+                <div class="theme-preview-lines"><span></span><span></span><span></span></div>
+              </div>
+              <div class="theme-switch" role="group" aria-label="Preview Sora theme">
+                <button class="switch-btn is-active" type="button" data-theme-btn="obsidian" aria-pressed="true"><i class="swatch-dot swatch-dot--dark"></i>Obsidian</button>
+                <button class="switch-btn" type="button" data-theme-btn="glass" aria-pressed="false"><i class="swatch-dot swatch-dot--light"></i>Glass</button>
+              </div>
             </div>
           </article>
 
-          <article class="bento bento-monitors reveal">
-            <span class="bento-tag">Multi-monitor</span>
-            <h3>Every display gets an island.</h3>
-            <p>Primary, all screens or one specific monitor — with hotkeys to match.</p>
-            <div class="monitor-demo" aria-hidden="true">
-              <div class="monitor-unit"><i></i></div>
-              <div class="monitor-unit monitor-unit--active"><i></i></div>
-              <div class="monitor-unit"><i></i></div>
+          <article class="bento bento--monitors" data-reveal="up" style="--reveal-delay:120ms">
+            <div class="bento-card-copy">
+              <span class="mini-tag mini-tag--glass">Multi-monitor</span>
+              <h3>Every display gets an island.</h3>
+              <p>Primary, all screens or one specific monitor — with hotkeys to match.</p>
+            </div>
+            <div class="mini-monitors" aria-hidden="true">
+              <div class="mini-monitor"><i></i><span></span></div>
+              <div class="mini-monitor is-focus"><i></i><span></span></div>
+              <div class="mini-monitor"><i></i><span></span></div>
+            </div>
+            <div class="monitor-legend" aria-hidden="true"><span>Primary</span><span>All displays</span><span>One monitor</span></div>
+          </article>
+
+          <article class="bento bento--sensors" data-reveal="up" style="--reveal-delay:200ms">
+            <div class="bento-card-copy">
+              <span class="mini-tag mini-tag--glass">Honest sensors</span>
+              <h3>Real readings, or none at all.</h3>
+              <p>GPU data via NVML. CPU temps via optional HWiNFO64 shared memory. Never a placeholder number.</p>
+            </div>
+            <div class="sensor-rows" aria-hidden="true">
+              <div><span>GPU</span><em>NVML</em><b class="sensor-live"><i></i>Live</b></div>
+              <div><span>CPU temp</span><em>HWiNFO64</em><b>Optional</b></div>
+              <div><span>Missing</span><em>—</em><b>Reported</b></div>
             </div>
           </article>
 
-          <article class="bento bento-sensors reveal">
-            <span class="bento-tag">Honest sensors</span>
-            <h3>Real readings, or none at all.</h3>
-            <p>GPU data via NVML. CPU temps via optional HWiNFO64 shared memory. Never a placeholder number.</p>
-            <div class="sensor-chips" aria-hidden="true"><span>NVML</span><span>PDH</span><span>HWiNFO64</span></div>
-          </article>
-
-          <article class="bento bento-quiet reveal">
+          <article class="bento bento--quiet" data-reveal="up">
             <div class="quiet-copy">
-              <span class="bento-tag bento-tag--amber">Quiet by architecture</span>
+              <span class="mini-tag mini-tag--amber">Quiet by architecture</span>
               <h3>It wakes when something changes. Not 60 times a second.</h3>
               <p>Event-driven Windows subscriptions, visibility-gated sensors and a kernel window region for click-through. When Sora is hidden or idle, it gets out of the way — completely.</p>
+              <div class="quiet-chips">
+                <span>0 polling loops</span><span>Visibility-gated samplers</span><span>SetWindowRgn click-through</span>
+              </div>
             </div>
-            <div class="quiet-chips" aria-hidden="true">
-              <span>0 polling loops</span>
-              <span>Visibility-gated samplers</span>
-              <span>SetWindowRgn click-through</span>
+            <div class="quiet-viz" aria-hidden="true">
+              <div class="quiet-viz-head"><span>Event-driven wakeups</span><b>0 polling / s</b></div>
+              <div class="quiet-line">
+                <span class="quiet-pulse"></span>
+                <i style="--x:14%"></i><i style="--x:34%"></i><i style="--x:42%"></i><i style="--x:71%"></i><i style="--x:86%"></i>
+              </div>
+              <div class="quiet-viz-foot"><span>Idle</span><span>USB device</span><span>Media change</span><span>Visibility</span><span>Idle</span></div>
             </div>
           </article>
         </div>
@@ -610,87 +1116,91 @@
     </section>
 
     <!-- Reels -->
-    <section class="section section-reels" id="reels">
+    <section class="section section--light reels-section" id="reels">
       <div class="container">
-        <header class="section-head section-head--center reveal">
-          <p class="eyebrow"><span class="eyebrow-num">07</span> Reels</p>
+        <header class="section-head section-head--center" data-reveal>
+          <p class="kicker"><span class="kicker-dot kicker-dot--amber"></span>Reels</p>
           <h2>Press play.<br><span class="dim">Sound on.</span></h2>
           <p class="section-lede section-lede--center">Three short films rendered from the real Sora interface. See the island wake up, light up and show off — in under a minute.</p>
         </header>
 
-        <div class="reels-grid reveal">
-          <article class="reel-card" data-reel>
+        <div class="reels-grid">
+          <article class="reel-card" data-reel data-reveal="up" style="--reveal-delay:0ms">
             <div class="reel-frame">
               <video class="reel-video" playsinline preload="none" poster="assets/video/reel-glowup.webp" width="540" height="960" aria-label="Reel: The glow-up">
                 <source src="assets/video/reel-glowup.mp4" type="video/mp4">
               </video>
+              <span class="reel-time" aria-hidden="true">0:28</span>
               <button class="reel-overlay" type="button" aria-label="Play reel: The glow-up">
-                <span class="reel-time">0:28</span>
                 <span class="reel-play" aria-hidden="true"><svg class="icon"><use href="#i-play"/></svg></span>
+                <span class="reel-cta" aria-hidden="true">Play film</span>
               </button>
             </div>
             <div class="reel-meta">
               <span class="reel-num">01</span>
-              <div>
-                <h3>The glow-up</h3>
-                <p>Windows 11 gets the island it was missing.</p>
-              </div>
+              <div><h3>The glow-up</h3><p>Windows 11 gets the island it was missing.</p></div>
             </div>
           </article>
 
-          <article class="reel-card" data-reel>
+          <article class="reel-card" data-reel data-reveal="up" style="--reveal-delay:100ms">
             <div class="reel-frame">
               <video class="reel-video" playsinline preload="none" poster="assets/video/reel-karaoke.webp" width="540" height="960" aria-label="Reel: Pixel cat karaoke">
                 <source src="assets/video/reel-karaoke.mp4" type="video/mp4">
               </video>
+              <span class="reel-time" aria-hidden="true">0:24</span>
               <button class="reel-overlay" type="button" aria-label="Play reel: Pixel cat karaoke">
-                <span class="reel-time">0:24</span>
                 <span class="reel-play" aria-hidden="true"><svg class="icon"><use href="#i-play"/></svg></span>
+                <span class="reel-cta" aria-hidden="true">Play film</span>
               </button>
             </div>
             <div class="reel-meta">
               <span class="reel-num">02</span>
-              <div>
-                <h3>Pixel cat karaoke</h3>
-                <p>A sleeping cat wakes up. Then the lyrics light up.</p>
-              </div>
+              <div><h3>Pixel cat karaoke</h3><p>A sleeping cat wakes up. Then the lyrics light up.</p></div>
             </div>
           </article>
 
-          <article class="reel-card" data-reel>
+          <article class="reel-card" data-reel data-reveal="up" style="--reveal-delay:200ms">
             <div class="reel-frame">
               <video class="reel-video" playsinline preload="none" poster="assets/video/reel-rust.webp" width="540" height="960" aria-label="Reel: The Rust flex">
                 <source src="assets/video/reel-rust.mp4" type="video/mp4">
               </video>
+              <span class="reel-time" aria-hidden="true">0:32</span>
               <button class="reel-overlay" type="button" aria-label="Play reel: The Rust flex">
-                <span class="reel-time">0:32</span>
                 <span class="reel-play" aria-hidden="true"><svg class="icon"><use href="#i-play"/></svg></span>
+                <span class="reel-cta" aria-hidden="true">Play film</span>
               </button>
             </div>
             <div class="reel-meta">
               <span class="reel-num">03</span>
-              <div>
-                <h3>The Rust flex</h3>
-                <p>A 238 FPS HUD, live lyrics and one-click port kills.</p>
-              </div>
+              <div><h3>The Rust flex</h3><p>A 238 FPS HUD, live lyrics and one-click port kills.</p></div>
             </div>
           </article>
         </div>
-        <p class="reels-note reveal">Rendered from the real Sora interface. HUD values shown are demo data.</p>
+        <p class="reels-note" data-reveal>Rendered from the real Sora interface. HUD values shown are demo data.</p>
       </div>
     </section>
 
     <!-- FAQ -->
-    <section class="section section-faq" id="faq">
+    <section class="section section--light faq-section" id="faq">
       <div class="container">
         <div class="faq-layout">
-          <div class="faq-intro reveal">
-            <p class="eyebrow"><span class="eyebrow-num">08</span> FAQ</p>
+          <div class="faq-intro" data-reveal="left">
+            <p class="kicker"><span class="kicker-dot kicker-dot--amber"></span>FAQ</p>
             <h2>Questions,<br><span class="dim">answered.</span></h2>
             <p class="section-lede">Everything you might want to know before putting an island on your desktop. Sora is a paid app — ₹249 (about $2.66 USD) one-time for one PC — and checkout is open now.</p>
+
+            <div class="faq-buy">
+              <div class="faq-buy-head"><span>One-time licence</span><span>Sora v0.1.3</span></div>
+              <div class="faq-buy-price"><strong>₹249</strong><span>/ $2.66 USD approx.</span></div>
+              <p>One-time payment · 1 PC licence · Tax included · Up to 3 days offline between checks</p>
+              <a class="btn btn--primary btn--block" href="https://checkout.dodopayments.com/buy/pdt_0NvBbtRQytPaeVYmXDWTK?quantity=1" target="_blank" rel="noopener">
+                <span>Buy Sora</span>
+                <span class="btn-icon" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
+              </a>
+            </div>
           </div>
 
-          <div class="faq-list reveal">
+          <div class="faq-list" data-reveal="right">
             <details class="faq-item" name="faq" open>
               <summary><span>What exactly is Sora?</span><span class="faq-icon" aria-hidden="true"></span></summary>
               <div class="faq-answer"><p>Sora is an island-style overlay for Windows 11. It lives at the top of your screen as a floating island or a docked notch, expanding on hover or click to show music and synced lyrics, quick controls, hardware stats, a gaming HUD, developer tools, clipboard history and a little pixel cat.</p></div>
@@ -745,99 +1255,101 @@
     </section>
 
     <!-- Final CTA -->
-    <section class="section section-final" id="buy-sora">
-      <div class="container">
-        <div class="final-shell reveal">
-          <img class="final-bg" src="assets/img/wallpaper_studio.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async">
-          <div class="final-veil" aria-hidden="true"></div>
-          <div class="final-inner">
-            <div class="live-island" aria-hidden="true">
-              <span class="li-dot"></span>
-              <span class="li-clock" id="island-clock">15:07</span>
-              <span class="li-mark"><img src="assets/img/sora-mark.svg" width="24" height="24" alt=""></span>
-              <span class="li-bar"></span>
-              <span class="li-date" id="island-date">Thu 24 Dec</span>
-            </div>
-            <p class="eyebrow eyebrow--dark eyebrow--center"><span class="eyebrow-num">09</span> Your move</p>
-            <h2>Make room for<br><span class="grad-text grad-text--warm">the island.</span></h2>
-            <p class="final-lede">One small installer. A desktop that finally feels finished.</p>
-            <p class="final-price" aria-label="Price: ₹249 or about $2.66 USD, one-time payment for one PC licence">
-              <strong class="final-price-amount">₹249 / $2.66</strong>
-              <span class="final-price-detail">one-time payment<i aria-hidden="true"></i>1 PC licence<i aria-hidden="true"></i>USD approx.</span>
-            </p>
-            <div class="final-ctas">
-              <a class="btn btn-light btn-lg" href="https://checkout.dodopayments.com/buy/pdt_0NvBbtRQytPaeVYmXDWTK?quantity=1" target="_blank" rel="noopener">
-                <svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg>
-                <span>Buy Sora — ₹249 / $2.66</span>
-              </a>
-              <a class="btn btn-outline-light btn-lg" href="https://github.com/shoyo01dev/sora-releases/releases/download/v0.1.3/Sora_0.1.3_x64-setup.exe" target="_blank" rel="noopener">
-                <span>Download installer</span>
-              </a>
-            </div>
-            <p class="cta-note cta-note--dark">Checkout live · Pay in INR or USD · Instant licence key by email</p>
-            <p class="final-meta">Windows 11 · x64 · 5.2 MB installer · v0.1.3</p>
-            <p class="store-note">
-              <svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg>
-              <span>Also listed on Microsoft Store as <strong>SORAA</strong></span>
-            </p>
+    <section class="section section--night final-section" id="buy-sora">
+      <div class="final-bg" aria-hidden="true"><img src="assets/img/wallpaper_studio.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"></div>
+      <div class="final-veil" aria-hidden="true"></div>
+      <span class="section-halo section-halo--amber final-halo" aria-hidden="true"></span>
 
-            <div class="buy-card" id="buy">
-              <div class="buy-head">
-                <p class="buy-kicker">How it works</p>
-                <h3>Buy, get your key, activate Sora.</h3>
-                <p>Secure checkout is handled by Dodo Payments. Pay in ₹249 or about $2.66 USD (tax included); USD is converted at checkout. Your licence key is emailed automatically, and the installer is one click away.</p>
-              </div>
-              <ol class="buy-steps">
-                <li class="buy-step">
-                  <span class="buy-num" aria-hidden="true">1</span>
-                  <div>
-                    <strong>Pay ₹249 or about $2.66 USD once</strong>
-                    <p>Choose INR or USD at checkout. One-time payment including tax, handled by Dodo Payments as Merchant of Record.</p>
-                  </div>
-                </li>
-                <li class="buy-step">
-                  <span class="buy-num" aria-hidden="true">2</span>
-                  <div>
-                    <strong>Get your licence key by email</strong>
-                    <p>Dodo Payments emails the key automatically after a successful payment. Check spam if it does not arrive.</p>
-                  </div>
-                </li>
-                <li class="buy-step">
-                  <span class="buy-num" aria-hidden="true">3</span>
-                  <div>
-                    <strong>Install and activate on one PC</strong>
-                    <p>Download Sora v0.1.3 for Windows 11 x64 and paste your key into the activation window when Sora starts.</p>
-                  </div>
-                </li>
-              </ol>
-              <div class="buy-actions">
-                <a class="btn btn-accent buy-primary" href="https://checkout.dodopayments.com/buy/pdt_0NvBbtRQytPaeVYmXDWTK?quantity=1" target="_blank" rel="noopener">
-                  <span>Buy Sora — ₹249 / $2.66</span>
-                </a>
-                <a class="btn btn-outline-light buy-secondary" href="https://github.com/shoyo01dev/sora-releases/releases/download/v0.1.3/Sora_0.1.3_x64-setup.exe" target="_blank" rel="noopener">
-                  <span>Download installer · 5.2 MB</span>
-                </a>
-              </div>
-              <p class="buy-note">By buying, you agree to the <a href="terms.html">Terms of Service</a>, <a href="refund.html">Refund Policy</a> and <a href="privacy.html">Privacy Policy</a>. Need help? Email <a href="mailto:sora.dock07@gmail.com">sora.dock07@gmail.com</a>.</p>
-            </div>
+      <div class="container">
+        <div class="final-inner">
+          <div class="final-island" data-reveal="scale" aria-hidden="true">
+            <span class="li-dot"></span>
+            <span class="li-clock js-clock">15:07</span>
+            <span class="li-mark"><img src="assets/img/sora-mark.svg" width="22" height="22" alt=""></span>
+            <span class="li-eq"><i></i><i></i><i></i><i></i></span>
+            <span class="li-date js-short-date">Thu 24 Dec</span>
           </div>
+          <p class="kicker kicker--light kicker--center" data-reveal><span class="kicker-dot kicker-dot--amber"></span>Your move</p>
+          <h2 data-reveal>Make room for<br><span class="grad-text">the island.</span></h2>
+          <p class="final-lede" data-reveal>One 5.2 MB installer. A desktop that finally feels finished.</p>
+
+          <p class="final-price" data-reveal aria-label="Price: ₹249 or about $2.66 USD, one-time payment for one PC licence">
+            <strong>₹249 / $2.66</strong>
+            <span>one-time payment<i aria-hidden="true"></i>1 PC licence<i aria-hidden="true"></i>USD approx.</span>
+          </p>
+
+          <div class="final-ctas" data-reveal>
+            <a class="btn btn--primary btn--xl" data-magnetic href="https://checkout.dodopayments.com/buy/pdt_0NvBbtRQytPaeVYmXDWTK?quantity=1" target="_blank" rel="noopener">
+              <span>Buy Sora — ₹249 / $2.66</span>
+              <span class="btn-icon" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
+            </a>
+            <a class="btn btn--glass btn--xl" href="https://github.com/shoyo01dev/sora-releases/releases/download/v0.1.3/Sora_0.1.3_x64-setup.exe" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+              <span>Download installer</span>
+            </a>
+          </div>
+          <p class="final-note" data-reveal>Checkout live · Pay in INR or USD · Instant licence key by email</p>
+          <p class="final-meta" data-reveal>Windows 11 · x64 · 5.2 MB installer · v0.1.3</p>
+          <p class="store-note" data-reveal>
+            <svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg>
+            <span>Also listed on Microsoft Store as <strong>SORAA</strong></span>
+          </p>
+        </div>
+
+        <div class="how-card" id="buy" data-reveal="up">
+          <div class="how-head">
+            <span class="card-eyebrow">How it works</span>
+            <h3>Buy, get your key, activate Sora.</h3>
+            <p>Secure checkout is handled by Dodo Payments. Pay in ₹249 or about $2.66 USD (tax included); USD is converted at checkout. Your licence key is emailed automatically, and the installer is one click away.</p>
+          </div>
+          <ol class="how-steps">
+            <li>
+              <span class="how-num" aria-hidden="true">1</span>
+              <div>
+                <strong>Pay ₹249 or about $2.66 USD once</strong>
+                <p>Choose INR or USD at checkout. One-time payment including tax, handled by Dodo Payments as Merchant of Record.</p>
+              </div>
+            </li>
+            <li>
+              <span class="how-num" aria-hidden="true">2</span>
+              <div>
+                <strong>Get your licence key by email</strong>
+                <p>Dodo Payments emails the key automatically after a successful payment. Check spam if it does not arrive.</p>
+              </div>
+            </li>
+            <li>
+              <span class="how-num" aria-hidden="true">3</span>
+              <div>
+                <strong>Install and activate on one PC</strong>
+                <p>Download Sora v0.1.3 for Windows 11 x64 and paste your key into the activation window when Sora starts. An activated copy works offline for up to three days between checks.</p>
+              </div>
+            </li>
+          </ol>
+          <div class="how-actions">
+            <a class="btn btn--primary btn--lg" href="https://checkout.dodopayments.com/buy/pdt_0NvBbtRQytPaeVYmXDWTK?quantity=1" target="_blank" rel="noopener">
+              <span>Buy Sora — ₹249 / $2.66</span>
+              <span class="btn-icon" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
+            </a>
+            <a class="btn btn--glass btn--lg" href="https://github.com/shoyo01dev/sora-releases/releases/download/v0.1.3/Sora_0.1.3_x64-setup.exe" target="_blank" rel="noopener">
+              <span>Download installer · 5.2 MB</span>
+            </a>
+          </div>
+          <p class="how-note">By buying, you agree to the <a href="terms.html">Terms of Service</a>, <a href="refund.html">Refund Policy</a> and <a href="privacy.html">Privacy Policy</a>. Need help? Email <a href="mailto:sora.dock07@gmail.com">sora.dock07@gmail.com</a>.</p>
         </div>
       </div>
     </section>
   </main>
+
   <footer class="site-footer">
     <div class="container">
       <div class="footer-top">
         <div class="footer-brand">
-          <a class="brand brand--light" href="#top" aria-label="Sora — back to top">
+          <a class="brand" href="#top" aria-label="Sora — back to top">
             <img src="assets/img/sora-mark.svg" width="36" height="36" alt="">
             <span class="brand-name">Sora</span>
           </a>
           <p>An island for Windows 11. Built with Rust, Tauri 2 and Svelte 5 — and a stubborn dislike of bloat.</p>
-          <span class="footer-status">
-            <span class="release-dot" aria-hidden="true"></span>
-            <span>v0.1.3 · Windows 11</span>
-          </span>
+          <span class="footer-status"><i aria-hidden="true"></i>v0.1.3 · Windows 11</span>
         </div>
 
         <nav class="footer-col" aria-label="Explore Sora">
@@ -847,6 +1359,7 @@
           <a href="#personality">Personality &amp; tools</a>
           <a href="#gaming">Gaming HUD</a>
           <a href="#developers">Developer deck</a>
+          <a href="#under-the-hood">Under the hood</a>
           <a href="#reels">Reels</a>
         </nav>
 
@@ -854,9 +1367,9 @@
           <h4>Buy Sora</h4>
           <a href="https://checkout.dodopayments.com/buy/pdt_0NvBbtRQytPaeVYmXDWTK?quantity=1" target="_blank" rel="noopener">Buy Sora — ₹249 / $2.66</a>
           <a href="https://github.com/shoyo01dev/sora-releases/releases/download/v0.1.3/Sora_0.1.3_x64-setup.exe" target="_blank" rel="noopener">Download installer</a>
-          <span class="footer-offer">One-time ₹249 or $2.66 USD (approx.) · 1 PC licence · Tax included</span>
+          <span>One-time ₹249 or $2.66 USD (approx.) · 1 PC licence · Tax included</span>
           <a href="#faq">Pricing &amp; licence FAQ</a>
-          <span class="footer-store">Listed on Microsoft Store as SORAA</span>
+          <span>Listed on Microsoft Store as SORAA</span>
         </nav>
 
         <nav class="footer-col" aria-label="Legal">
@@ -884,6 +1397,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/landing.js" defer></script>
 </body>
 </html>
+
